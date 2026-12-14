@@ -127,7 +127,7 @@ export function MembershipAndFooter() {
                 <img
                   src="/assets/jmea-logo-stacked.png"
                   alt="JMEA — Jharkhand Media & Entertainment Association"
-                  className="h-24 w-auto"
+                  className="h-36 w-auto sm:h-44"
                 />
               </a>
               <p className="mt-4 max-w-sm text-xs leading-relaxed text-stone-400">
