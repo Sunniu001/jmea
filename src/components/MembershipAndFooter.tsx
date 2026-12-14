@@ -1,5 +1,3 @@
-import { JmeaMark } from './JmeaMark';
-
 const MEMBERSHIP_TIERS = [
   {
     tier: 'STUDIO & PRODUCTION HOUSE',
@@ -121,12 +119,17 @@ export function MembershipAndFooter() {
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <div className="flex items-center gap-2.5">
-                <JmeaMark size={22} />
-                <span className="font-sans text-base font-bold tracking-[0.08em] text-white">
-                  JMEA
-                </span>
-              </div>
+              <a
+                href="#top"
+                className="inline-flex rounded-xl bg-white p-3 shadow-sm"
+                aria-label="JMEA — Jharkhand Media & Entertainment Association"
+              >
+                <img
+                  src="/assets/jmea-logo-stacked.png"
+                  alt="JMEA — Jharkhand Media & Entertainment Association"
+                  className="h-24 w-auto"
+                />
+              </a>
               <p className="mt-4 max-w-sm text-xs leading-relaxed text-stone-400">
                 Jharkhand Media &amp; Entertainment Association — advancing animation, VFX,
                 gaming, comics, XR, film, and emerging creative technologies across Jharkhand.

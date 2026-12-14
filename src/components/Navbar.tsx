@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { JmeaMark } from './JmeaMark';
 
 const NAV_ITEMS = [
   { label: 'Industries', href: '#industries' },
@@ -17,12 +16,17 @@ export function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-40 border-b border-white/[0.08] bg-[#140f0d]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        {/* Brand Identity (Image 1) */}
-        <a href="#top" className="flex items-center gap-2.5 focus:outline-none">
-          <JmeaMark size={20} />
-          <span className="font-sans text-[15px] font-bold tracking-[0.08em] text-white">
-            JMEA
-          </span>
+        {/* Official JMEA Horizontal Logo */}
+        <a
+          href="#top"
+          className="inline-flex items-center rounded-md bg-white px-2.5 py-1 shadow-sm focus:outline-none"
+          aria-label="JMEA — Jharkhand Media & Entertainment Association"
+        >
+          <img
+            src="/assets/jmea-logo-horizontal.png"
+            alt="JMEA — Jharkhand Media & Entertainment Association"
+            className="h-7 w-auto sm:h-8"
+          />
         </a>
 
         {/* Desktop Navigation Links */}
