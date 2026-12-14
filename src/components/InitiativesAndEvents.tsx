@@ -82,14 +82,34 @@ const PILLARS: InitiativePillar[] = [
   },
 ];
 
-const EVENTS = [
+interface EventItem {
+  date: string;
+  location: string;
+  type: string;
+  title: string;
+  description: string;
+  url?: string;
+  ctaLabel?: string;
+}
+
+const EVENTS: EventItem[] = [
   {
-    date: 'MARCH 2027',
+    date: '18–20 DEC 2026',
     location: 'RANCHI',
-    type: 'FLAGSHIP SUMMIT',
-    title: 'Jharkhand AVGC-XR & Heritage IP Conclave',
+    type: 'FILM FESTIVAL',
+    title: 'MERATV Film Festival 2026',
     description:
-      'Three days of studio showcases, real-time Unreal/Blender masterclasses, investor roundtables, and tribal art-to-IP exhibitions.',
+      'Independent cinema showcase at Audrey House celebrating regional stories, features, shorts, documentaries, mobile & AI films, with filmmaker masterclasses and MERATV OTT streaming opportunities.',
+    url: 'https://www.meratvfilmfestival.com',
+    ctaLabel: 'Visit Festival Site',
+  },
+  {
+    date: 'DECEMBER 2026',
+    location: 'HAZARIBAGH',
+    type: 'FIELD RESIDENCY',
+    title: 'Sohrai & Khovar Photogrammetry Archive',
+    description:
+      'Collaborative documentation workshop with master artisans creating ethically licensed 3D surface and motif datasets.',
   },
   {
     date: 'JANUARY 2027',
@@ -100,12 +120,12 @@ const EVENTS = [
       '48-hour rapid prototyping sprint building playable prototypes rooted in regional folklore and environmental storytelling.',
   },
   {
-    date: 'DECEMBER 2026',
-    location: 'HAZARIBAGH',
-    type: 'FIELD RESIDENCY',
-    title: 'Sohrai & Khovar Photogrammetry Archive',
+    date: 'MARCH 2027',
+    location: 'RANCHI',
+    type: 'FLAGSHIP SUMMIT',
+    title: 'Jharkhand AVGC-XR & Heritage IP Conclave',
     description:
-      'Collaborative documentation workshop with master artisans creating ethically licensed 3D surface and motif datasets.',
+      'Three days of studio showcases, real-time Unreal/Blender masterclasses, investor roundtables, and tribal art-to-IP exhibitions.',
   },
 ];
 
@@ -167,7 +187,7 @@ export function InitiativesAndEvents() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {EVENTS.map((ev) => (
               <article
                 key={ev.title}
@@ -178,7 +198,7 @@ export function InitiativesAndEvents() {
                     <span>
                       {ev.date} &bull; {ev.location}
                     </span>
-                    <span className="rounded bg-[#992d17]/10 px-2 py-0.5 text-[#992d17]">
+                    <span className="shrink-0 rounded bg-[#992d17]/10 px-2 py-0.5 text-[#992d17]">
                       {ev.type}
                     </span>
                   </div>
@@ -192,10 +212,12 @@ export function InitiativesAndEvents() {
 
                 <div className="mt-6 border-t border-[#eadfd5] pt-4">
                   <a
-                    href="#membership"
+                    href={ev.url ?? '#membership'}
+                    target={ev.url ? '_blank' : undefined}
+                    rel={ev.url ? 'noopener noreferrer' : undefined}
                     className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#1c1614] hover:text-[#992d17]"
                   >
-                    Register Interest &rarr;
+                    {ev.ctaLabel ?? 'Register Interest'} &rarr;
                   </a>
                 </div>
               </article>
