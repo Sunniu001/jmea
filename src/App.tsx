@@ -2,8 +2,7 @@ import { Navbar } from './components/Navbar';
 import { SohraiHero } from './components/SohraiHero';
 import { IndustryEcosystemSection } from './components/IndustryEcosystemSection';
 import { AboutSection } from './components/AboutSection';
-import { HeritageSection } from './components/HeritageSection';
-import { AvgcJhSection } from './components/AvgcJhSection';
+import { AvgcSpotlightSection } from './components/AvgcSpotlightSection';
 import { InitiativesAndEvents } from './components/InitiativesAndEvents';
 import { MembershipAndFooter } from './components/MembershipAndFooter';
 
@@ -14,8 +13,7 @@ export function App() {
       <SohraiHero />
       <IndustryEcosystemSection />
       <AboutSection />
-      <HeritageSection />
-      <AvgcJhSection />
+      <AvgcSpotlightSection />
       <InitiativesAndEvents />
       <MembershipAndFooter />
     </div>

@@ -170,27 +170,6 @@ const DISCIPLINES: DisciplineItem[] = [
 export function IndustryEcosystemSection() {
   return (
     <section id="industries" className="bg-[#FBF5ED] text-[#1c1614]">
-      {/* Top Strip Bar */}
-      <div className="border-b border-[#eadfd5]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-[#5b3cc4]" />
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-[#ef6c22]" />
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-[#149e96]" />
-              <span className="h-2.5 w-2.5 rounded-[2px] bg-[#2563eb]" />
-            </div>
-            <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#5c514b]">
-              AVGC-JH VERTICAL &bull; POLICY &bull; INCUBATION &bull; GLOBAL CO-PRODUCTION
-            </span>
-          </div>
-
-          <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#7a6d65]">
-            RANCHI &bull; JAMSHEDPUR &bull; DHANBAD &bull; BOKARO
-          </span>
-        </div>
-      </div>
-
       {/* Main Content */}
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
