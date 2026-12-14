@@ -16,16 +16,16 @@ export function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-40 border-b border-white/[0.08] bg-[#140f0d]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        {/* Official JMEA Horizontal Logo */}
+        {/* Official JMEA Horizontal Logo (dark BG version) */}
         <a
           href="#top"
-          className="inline-flex items-center rounded-md bg-white px-2.5 py-1 shadow-sm focus:outline-none"
+          className="inline-flex items-center focus:outline-none"
           aria-label="JMEA — Jharkhand Media & Entertainment Association"
         >
           <img
             src="/assets/jmea-logo-horizontal.png"
             alt="JMEA — Jharkhand Media & Entertainment Association"
-            className="h-7 w-auto sm:h-8"
+            className="h-8 w-auto sm:h-9"
           />
         </a>
 

@@ -121,7 +121,7 @@ export function MembershipAndFooter() {
             <div className="md:col-span-5">
               <a
                 href="#top"
-                className="inline-flex rounded-xl bg-white p-3 shadow-sm"
+                className="inline-flex focus:outline-none"
                 aria-label="JMEA — Jharkhand Media & Entertainment Association"
               >
                 <img
