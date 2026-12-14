@@ -155,6 +155,8 @@ export class JMEACinematicHero {
     this.controls.dampingFactor = 0.045;
     this.controls.enablePan = false;
     this.controls.enableZoom = false; // Prevent scroll hijacking on hero section
+    this.controls.enabled = !this.config.isMobile; // Allow native vertical touch-scrolling on mobile
+    this.canvas.style.touchAction = 'pan-y';
     this.controls.minPolarAngle = Math.PI * 0.36;
     this.controls.maxPolarAngle = Math.PI * 0.56;
     this.controls.minAzimuthAngle = -Math.PI * 0.18;
@@ -336,6 +338,9 @@ export class JMEACinematicHero {
       this.monumentGroup.position.y = mobileNow ? -0.12 : 0.0;
       this.monumentGroup.scale.setScalar(mobileNow ? 0.76 : 0.96);
     }
+
+    this.controls.enabled = !mobileNow;
+    this.canvas.style.touchAction = 'pan-y';
   }
 
   toggleView(): boolean {

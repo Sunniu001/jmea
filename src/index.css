@@ -37,7 +37,7 @@ body {
   height: 100%;
   display: block;
   z-index: 1;
-  touch-action: pan-y;
+  touch-action: pan-y !important;
 }
 
 /* Cinematic Vignette & Contrast Gradient Overlay for UI Readability */
