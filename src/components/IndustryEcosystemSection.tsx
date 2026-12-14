@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react';
-import { SohraiBranchSvg } from './sohrai/SohraiBranchSvg';
-import { SohraiVillageSvg } from './sohrai/SohraiVillageSvg';
 
 interface DisciplineItem {
   title: string;
@@ -90,20 +88,6 @@ const DISCIPLINES: DisciplineItem[] = [
     ),
   },
   {
-    title: 'New Media',
-    subtitle: 'Digital Culture & Interactive Storytelling',
-    description:
-      'Web, mobile, and experiential media that blend storytelling, technology, and participatory audiences.',
-    accentColor: '#2b6cb0',
-    icon: (
-      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-        <path d="M12 3l9 5-9 5-9-5 9-5z" />
-        <path d="M3 13l9 5 9-5" />
-        <path d="M3 17l9 5 9-5" />
-      </svg>
-    ),
-  },
-  {
     title: 'Theatre',
     subtitle: 'Stagecraft & Live Production',
     description:
@@ -185,20 +169,9 @@ const DISCIPLINES: DisciplineItem[] = [
 
 export function IndustryEcosystemSection() {
   return (
-    <section
-      id="industries"
-      className="relative overflow-hidden bg-[#FBF5ED] text-[#1c1614]"
-    >
-      {/* Upper-Left Animated Sohrai Tree Branch */}
-      <div
-        className="pointer-events-none absolute left-0 top-0 z-0 w-36 opacity-90 sm:w-44 lg:w-52"
-        aria-hidden="true"
-      >
-        <SohraiBranchSvg className="h-auto w-full" />
-      </div>
-
+    <section id="industries" className="bg-[#FBF5ED] text-[#1c1614]">
       {/* Top Strip Bar */}
-      <div className="relative z-10 border-b border-[#eadfd5]">
+      <div className="border-b border-[#eadfd5]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -219,9 +192,9 @@ export function IndustryEcosystemSection() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-14 pb-8 sm:px-8 sm:pt-20 lg:px-10">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7 lg:pl-16 xl:pl-20">
+          <div className="lg:col-span-7">
             <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
               INDUSTRY ECOSYSTEM
             </p>
@@ -233,12 +206,12 @@ export function IndustryEcosystemSection() {
           <div className="lg:col-span-5 lg:pb-1">
             <p className="max-w-md border-l border-[#d7c8b8] pl-5 text-sm leading-relaxed text-[#5c514b] lg:ml-auto">
               JMEA champions studios, independent creators, and technology pipelines across
-              thirteen interconnected media disciplines.
+              twelve interconnected media disciplines.
             </p>
           </div>
         </div>
 
-        {/* 13-Card Grid (4 cols desktop, 2 cols tablet, 1 col mobile) */}
+        {/* 12-Card Grid (4 cols desktop, 2 cols tablet, 1 col mobile) */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {DISCIPLINES.map((item) => (
             <article
@@ -266,15 +239,6 @@ export function IndustryEcosystemSection() {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Bottom-Right Animated Sohrai Village Illustration
-            - On desktop (lg): sits in the empty columns 2-4 area beside/below Events without overlapping column 1
-            - Generous negative space preserved on the bottom-left */}
-        <div className="pointer-events-none mt-8 flex justify-end lg:-mt-28">
-          <div className="w-full max-w-[540px] sm:w-[82%] lg:w-[62%] lg:max-w-[660px]">
-            <SohraiVillageSvg className="block h-auto w-full" />
-          </div>
         </div>
       </div>
     </section>
