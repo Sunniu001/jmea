@@ -3,38 +3,53 @@ import { MEMBERSHIP_CATEGORIES, MembershipSlug } from '../data/memberships';
 const CORE_VERTICALS = [
   {
     code: '01',
-    name: 'Animation',
-    accent: '#e11d48',
+    badge: '01 • ANIMATION',
+    name: '2D, 3D & Stop Motion',
+    badgeColor: '#6b42c8',
+    spanClass: 'md:col-span-7',
+    image: '/assets/vertical-animation.jpg',
     detail:
-      '2D, 3D, stop-motion, and episodic IP—connecting studios, animators, and regional storytellers to craft original animated works.',
+      'Stylized character craft, feature animation, and episodic IP built for national and international audiences.',
   },
   {
     code: '02',
-    name: 'VFX',
-    accent: '#0284c7',
+    badge: '02 • VFX & CGI',
+    name: 'Visual Effects & CGI',
+    badgeColor: '#df6b26',
+    spanClass: 'md:col-span-5',
+    image: '/assets/vertical-vfx.jpg',
     detail:
-      'Compositing, CGI environments, look-development, and post-production delivery pipelines built to global studio standards.',
+      'Photoreal environments, simulation, look-development, and global post-production pipelines.',
   },
   {
     code: '03',
-    name: 'Gaming',
-    accent: '#eab308',
+    badge: '03 • GAMING',
+    name: 'Interactive Worlds',
+    badgeColor: '#149e96',
+    spanClass: 'md:col-span-5',
+    image: '/assets/vertical-gaming.jpg',
     detail:
-      'Indie game studios, real-time Unreal and Unity development, narrative design, and interactive cross-platform worlds.',
+      'Indie studios, real-time game engines, and narrative design across cross-platform worlds.',
   },
   {
     code: '04',
-    name: 'Comics',
-    accent: '#72290d',
+    badge: '04 • COMICS & ILLUSTRATION',
+    name: 'Graphic Novels & Visual IP',
+    badgeColor: '#2563eb',
+    spanClass: 'md:col-span-7',
+    image: '/assets/vertical-comics.jpg',
     detail:
-      'Graphic novels, sequential art, and visual IP adapting Jharkhand\u2019s folklore and contemporary stories for global readers.',
+      'Sequential art and contemporary illustration reimagining Jharkhand folklore for global readers.',
   },
   {
     code: '05',
-    name: 'XR',
-    accent: '#0f766e',
+    badge: '05 • XR / AR / VR',
+    name: 'Spatial Experiences & Virtual Production',
+    badgeColor: '#0f766e',
+    spanClass: 'md:col-span-12',
+    image: '/assets/vertical-xr.jpg',
     detail:
-      'Extended reality, AR/VR, virtual production, and spatial computing preserving living cultural heritage in real-time 3D.',
+      'Extended reality installations, LED volume virtual production, and living cultural heritage archives.',
   },
 ];
 
@@ -268,37 +283,66 @@ export function AvgcJhPage({
         </div>
       </section>
 
-      {/* 03. INDUSTRY VERTICALS — Animation, VFX, Gaming, Comics, XR */}
+      {/* 03. INDUSTRY VERTICALS — Image-Led Bento Grid */}
       <section className="border-b border-[#eadfd5] bg-[#FBF5ED] text-[#1c1614]">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
-              03 &bull; INDUSTRY VERTICALS
-            </p>
-            <h2 className="mt-2.5 font-sans text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-              Core AVGC-XR Disciplines
-            </h2>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
+                03 &bull; INDUSTRY VERTICALS
+              </p>
+              <h2 className="mt-2.5 font-sans text-3xl font-extrabold uppercase leading-[1.08] tracking-[-0.02em] text-[#1c1614] sm:text-4xl">
+                Five Disciplines. One Creative Ecosystem.
+              </h2>
+            </div>
+
+            <div className="lg:col-span-5 lg:pb-1">
+              <p className="max-w-md text-sm leading-relaxed text-[#5c514b] lg:ml-auto">
+                Each vertical carries its own craft, pipeline, and cultural signature—from
+                stylized animation to real-time spatial experiences.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
             {CORE_VERTICALS.map((v) => (
               <article
                 key={v.code}
-                className="flex flex-col justify-between rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-6"
+                className={`group relative h-72 overflow-hidden rounded-2xl bg-[#0e0914] shadow-md sm:h-80 ${v.spanClass}`}
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-[#992d17]">
-                      {v.code}
-                    </span>
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: v.accent }}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="mt-4 font-sans text-lg font-bold text-[#1c1614]">{v.name}</h3>
-                  <p className="mt-2.5 text-[13px] leading-relaxed text-[#5c514b]">
+                <img
+                  src={v.image}
+                  alt={v.name}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+
+                {/* Cinematic dark gradient scrim for crisp text legibility */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(8,5,14,0.22) 0%, rgba(8,5,14,0.18) 38%, rgba(8,5,14,0.86) 82%, rgba(8,5,14,0.96) 100%)',
+                  }}
+                  aria-hidden="true"
+                />
+
+                {/* Top Pill Badge */}
+                <div className="relative z-10 flex items-center justify-between p-5">
+                  <span
+                    className="rounded-full px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-white shadow-sm"
+                    style={{ backgroundColor: v.badgeColor }}
+                  >
+                    {v.badge}
+                  </span>
+                </div>
+
+                {/* Bottom Overlay Title & Copy */}
+                <div className="absolute inset-x-0 bottom-0 z-10 p-6">
+                  <h3 className="font-sans text-xl font-bold text-white sm:text-2xl">
+                    {v.name}
+                  </h3>
+                  <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-stone-200/90">
                     {v.detail}
                   </p>
                 </div>
