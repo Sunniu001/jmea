@@ -7,15 +7,14 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 import { createHeroSceneConfig, detectMobile, HeroSceneConfig } from './config';
 import { MaterialLibrary } from './MaterialLibrary';
-import { ProceduralTextureFactory } from './ProceduralTextureFactory';
 import { SohraiDeerRig, SohraiSculptureBuilder } from './SohraiSculptureBuilder';
 import { EmberParticleSystem } from './EmberParticleSystem';
 
 /**
  * Super-wide Three.js banner scene for the pre-footer CTA.
- * Positions the Sohrai deer proudly atop a sharp, craggy basalt ridge with
- * fiery amber & electric-blue rock lighting, no OrbitControls, no scroll/zoom,
- * and only restrained horizontal cursor parallax.
+ * Positions the complete Sohrai monument (hooves to antlers, unclipped) atop a
+ * dark, normal-mapped basalt rock ridge with fiery amber & electric-blue lighting,
+ * no OrbitControls, no scroll/zoom, and only restrained horizontal cursor parallax.
  */
 export class JMEABannerScene {
   private readonly container: HTMLElement;
@@ -31,9 +30,9 @@ export class JMEABannerScene {
   private mouseX = 0;
   private targetMouseX = 0;
 
-  // Low, tight framing so the deer stand heroically atop the ridge from hooves to antlers
-  private readonly baseCamPos = new THREE.Vector3(0, 0.02, 5.45);
-  private readonly lookTarget = new THREE.Vector3(0.08, -0.04, 0);
+  // Mathematically framed so hooves (-1.08) to antlers (+1.57) sit inside [-1.72, +2.16]
+  private readonly baseCamPos = new THREE.Vector3(0, 0.24, 6.35);
+  private readonly lookTarget = new THREE.Vector3(0.05, 0.2, 0);
 
   private renderer!: THREE.WebGLRenderer;
   private scene!: THREE.Scene;
@@ -43,7 +42,7 @@ export class JMEABannerScene {
   private bloomPass: UnrealBloomPass | null = null;
 
   private materials!: MaterialLibrary;
-  private rockBumpTex!: THREE.CanvasTexture;
+  private rockTextures: THREE.Texture[] = [];
   private bannerRockMat!: THREE.MeshStandardMaterial;
 
   private monumentGroup!: THREE.Group;
@@ -75,7 +74,7 @@ export class JMEABannerScene {
     this.initRenderer(width, height);
     this.initSceneAndCamera(width, height);
     this.initLighting();
-    this.buildMonumentAndCragRidge();
+    this.buildMonumentAndBasaltRidge();
     this.initPostProcessing(width, height);
     this.bindEvents();
 
@@ -93,20 +92,20 @@ export class JMEABannerScene {
     this.renderer.setPixelRatio(this.config.dpr);
     this.renderer.setSize(width, height, false);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.22;
+    this.renderer.toneMappingExposure = 1.18;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
   }
 
   private initSceneAndCamera(width: number, height: number): void {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#06030d');
-    this.scene.fog = new THREE.FogExp2('#070310', 0.048);
+    this.scene.fog = new THREE.FogExp2('#070310', 0.052);
 
     const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
     const roomEnv = new RoomEnvironment();
     this.envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
     this.scene.environment = this.envRenderTarget.texture;
-    (this.scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 0.52;
+    (this.scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 0.45;
     roomEnv.dispose();
     pmremGenerator.dispose();
 
@@ -118,36 +117,36 @@ export class JMEABannerScene {
 
   private getFov(width: number, aspect: number): number {
     if (detectMobile(width)) return 46;
-    return aspect > 2.7 ? 33 : 36;
+    return aspect > 2.7 ? 34 : 37;
   }
 
   private initLighting(): void {
-    const hemiLight = new THREE.HemisphereLight('#1e2b58', '#14080a', 0.45);
+    const hemiLight = new THREE.HemisphereLight('#1a244d', '#0d0508', 0.35);
     this.scene.add(hemiLight);
 
-    // Strong Electric-Blue Key/Rim from Right
-    const blueKeyLight = new THREE.DirectionalLight('#258eff', 5.2);
-    blueKeyLight.position.set(6.5, 4.2, 2.8);
+    // Electric-Blue Directional Key/Rim from Right
+    const blueKeyLight = new THREE.DirectionalLight('#258eff', 5.4);
+    blueKeyLight.position.set(6.5, 4.0, 2.5);
     this.scene.add(blueKeyLight);
 
     // Secondary Cyan Rim Backlight
     const cyanRimLight = new THREE.DirectionalLight('#38bdf8', 3.8);
-    cyanRimLight.position.set(2.8, 3.2, -5.0);
+    cyanRimLight.position.set(2.5, 3.2, -5.0);
     this.scene.add(cyanRimLight);
 
-    // Fiery Amber-Orange Bounce Light illuminating left/center rock facets & deer bellies
-    this.warmLeftLight = new THREE.PointLight('#ff6a14', 18.0, 14, 1.35);
-    this.warmLeftLight.position.set(-2.6, -0.35, 2.2);
+    // Fiery Amber-Orange Light catching left-front rock strata & deer bellies
+    this.warmLeftLight = new THREE.PointLight('#ff6310', 22.0, 12, 1.45);
+    this.warmLeftLight.position.set(-2.2, -0.35, 2.3);
     this.scene.add(this.warmLeftLight);
 
-    // Warm Golden Core Light between the deer and rock plinth
-    this.centerWarmLight = new THREE.PointLight('#ff9224', 12.0, 9, 1.45);
-    this.centerWarmLight.position.set(0.2, -0.55, 1.65);
+    // Warm Golden Core Light between the deer
+    this.centerWarmLight = new THREE.PointLight('#ff9224', 12.5, 8.5, 1.5);
+    this.centerWarmLight.position.set(0.15, -0.4, 1.45);
     this.scene.add(this.centerWarmLight);
 
-    // Right-side low blue accent light to catch right-hand rock facets
-    const rightBlueRockLight = new THREE.PointLight('#1d7dfa', 14.0, 12, 1.4);
-    rightBlueRockLight.position.set(3.2, -0.4, 2.1);
+    // Right-side low electric-blue light raking across right rock strata
+    const rightBlueRockLight = new THREE.PointLight('#1d7dfa', 18.0, 11, 1.45);
+    rightBlueRockLight.position.set(2.8, -0.35, 2.2);
     this.scene.add(rightBlueRockLight);
 
     // Deep Violet Back Glow
@@ -157,28 +156,161 @@ export class JMEABannerScene {
   }
 
   /**
-   * Builds a sharp, faceted basalt rock ridge where the deer hooves rest
-   * cleanly on top of the central crest and the ridge slopes downward in front.
+   * Generates a procedural 512x512 tangent-space rock normal map, roughness map,
+   * and dark basalt albedo map using multi-scale mineral grain & fracture crevices.
    */
-  private buildCragRidge(): THREE.Group {
-    const group = new THREE.Group();
+  private createBasaltMaps(): {
+    map: THREE.CanvasTexture;
+    normalMap: THREE.CanvasTexture;
+    roughnessMap: THREE.CanvasTexture;
+  } {
+    const size = 512;
+    const heightField = new Float32Array(size * size);
 
-    this.rockBumpTex = ProceduralTextureFactory.createRockTexture();
-    this.rockBumpTex.repeat.set(7, 4);
+    // Base multi-octave periodic mineral heightfield
+    for (let y = 0; y < size; y++) {
+      const ny = (y / size) * Math.PI * 2;
+      for (let x = 0; x < size; x++) {
+        const nx = (x / size) * Math.PI * 2;
+        const h1 = 1.0 - Math.abs(Math.sin(nx * 2.0 + Math.cos(ny * 2.0)));
+        const h2 = 1.0 - Math.abs(Math.sin(nx * 5.0 - ny * 4.0));
+        const h3 = Math.sin(nx * 11.0 + ny * 9.0) * 0.5 + 0.5;
+        const micro = Math.sin(nx * 29.0) * Math.cos(ny * 31.0) * 0.5 + 0.5;
+        heightField[y * size + x] =
+          h1 * 0.45 + h2 * 0.28 + h3 * 0.17 + micro * 0.1;
+      }
+    }
+
+    // Add sharp fracture veins via canvas, then sample into heightField
+    const crackCanvas = document.createElement('canvas');
+    crackCanvas.width = size;
+    crackCanvas.height = size;
+    const cCtx = crackCanvas.getContext('2d');
+    if (cCtx) {
+      cCtx.fillStyle = '#808080';
+      cCtx.fillRect(0, 0, size, size);
+      for (let i = 0; i < 180; i++) {
+        let cx = Math.random() * size;
+        let cy = Math.random() * size;
+        cCtx.strokeStyle = i % 3 === 0 ? 'rgba(20,20,20,0.65)' : 'rgba(220,220,220,0.3)';
+        cCtx.lineWidth = 1.2 + Math.random() * 2.2;
+        cCtx.beginPath();
+        cCtx.moveTo(cx, cy);
+        for (let s = 0; s < 6; s++) {
+          cx += (Math.random() - 0.5) * 48;
+          cy += (Math.random() - 0.5) * 32;
+          cCtx.lineTo(cx, cy);
+        }
+        cCtx.stroke();
+      }
+      const cData = cCtx.getImageData(0, 0, size, size).data;
+      for (let i = 0; i < size * size; i++) {
+        heightField[i] = heightField[i] * 0.65 + (cData[i * 4] / 255) * 0.35;
+      }
+    }
+
+    // Build tangent-space NormalMap using Sobel filter + Albedo & Roughness canvases
+    const normalCanvas = document.createElement('canvas');
+    normalCanvas.width = size;
+    normalCanvas.height = size;
+    const nCtx = normalCanvas.getContext('2d')!;
+    const nImg = nCtx.createImageData(size, size);
+
+    const albedoCanvas = document.createElement('canvas');
+    albedoCanvas.width = size;
+    albedoCanvas.height = size;
+    const aCtx = albedoCanvas.getContext('2d')!;
+    const aImg = aCtx.createImageData(size, size);
+
+    const roughCanvas = document.createElement('canvas');
+    roughCanvas.width = size;
+    roughCanvas.height = size;
+    const rCtx = roughCanvas.getContext('2d')!;
+    const rImg = rCtx.createImageData(size, size);
+
+    const strength = 4.2;
+    const sample = (x: number, y: number) =>
+      heightField[((y + size) % size) * size + ((x + size) % size)];
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const tl = sample(x - 1, y - 1);
+        const t = sample(x, y - 1);
+        const tr = sample(x + 1, y - 1);
+        const l = sample(x - 1, y);
+        const r = sample(x + 1, y);
+        const bl = sample(x - 1, y + 1);
+        const b = sample(x, y + 1);
+        const br = sample(x + 1, y + 1);
+
+        const dX = tr + 2 * r + br - (tl + 2 * l + bl);
+        const dY = bl + 2 * b + br - (tl + 2 * t + tr);
+        const nx = -dX * strength;
+        const ny = -dY * strength;
+        const nz = 1.0;
+        const len = Math.hypot(nx, ny, nz);
+
+        const idx = (y * size + x) * 4;
+        nImg.data[idx] = Math.floor(((nx / len) * 0.5 + 0.5) * 255);
+        nImg.data[idx + 1] = Math.floor(((ny / len) * 0.5 + 0.5) * 255);
+        nImg.data[idx + 2] = Math.floor(((nz / len) * 0.5 + 0.5) * 255);
+        nImg.data[idx + 3] = 255;
+
+        const h = sample(x, y);
+        const shade = Math.floor(32 + h * 76);
+        aImg.data[idx] = shade;
+        aImg.data[idx + 1] = Math.floor(shade * 0.92);
+        aImg.data[idx + 2] = Math.floor(shade * 1.12);
+        aImg.data[idx + 3] = 255;
+
+        const rough = Math.floor(125 + (1 - h) * 95);
+        rImg.data[idx] = rough;
+        rImg.data[idx + 1] = rough;
+        rImg.data[idx + 2] = rough;
+        rImg.data[idx + 3] = 255;
+      }
+    }
+
+    nCtx.putImageData(nImg, 0, 0);
+    aCtx.putImageData(aImg, 0, 0);
+    rCtx.putImageData(rImg, 0, 0);
+
+    const map = new THREE.CanvasTexture(albedoCanvas);
+    const normalMap = new THREE.CanvasTexture(normalCanvas);
+    const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+
+    [map, normalMap, roughnessMap].forEach((tex) => {
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(9, 4);
+    });
+    map.colorSpace = THREE.SRGBColorSpace;
+
+    this.rockTextures = [map, normalMap, roughnessMap];
+    return { map, normalMap, roughnessMap };
+  }
+
+  /**
+   * Builds a smooth-shaded, normal-mapped dark basalt ridge with organic
+   * stratified shelves that catch fiery amber and electric-blue rim light.
+   */
+  private buildBasaltRidge(): THREE.Group {
+    const group = new THREE.Group();
+    const { map, normalMap, roughnessMap } = this.createBasaltMaps();
 
     this.bannerRockMat = new THREE.MeshStandardMaterial({
+      map,
+      normalMap,
+      normalScale: new THREE.Vector2(1.7, 1.7),
+      roughnessMap,
+      roughness: 0.72,
+      metalness: 0.28,
       vertexColors: true,
-      roughness: 0.62,
-      metalness: 0.34,
-      bumpMap: this.rockBumpTex,
-      bumpScale: 0.18,
-      flatShading: true,
     });
 
     const width = 22;
-    const depth = 10;
-    const segX = 160;
-    const segZ = 72;
+    const depth = 9;
+    const segX = 200;
+    const segZ = 84;
 
     const geo = new THREE.PlaneGeometry(width, depth, segX, segZ);
     geo.rotateX(-Math.PI / 2);
@@ -186,54 +318,36 @@ export class JMEABannerScene {
     const pos = geo.attributes.position;
     const colors = new Float32Array(pos.count * 3);
 
-    const colObsidian = new THREE.Color('#090512');
-    const colBasalt = new THREE.Color('#1c182a');
-    const colWarmCrest = new THREE.Color('#692814');
-    const colBlueCrest = new THREE.Color('#164e87');
+    const colObsidian = new THREE.Color('#0b0714');
+    const colBasalt = new THREE.Color('#282238');
     const tempColor = new THREE.Color();
 
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const z = pos.getZ(i);
 
-      // Sharp ridged noise (inverted abs creates crisp rocky peaks & crevices)
-      const r1 = 1.0 - Math.abs(Math.sin(x * 0.95 + z * 0.55));
-      const r2 = 1.0 - Math.abs(Math.sin(x * 2.25 - z * 1.85 + 0.7));
-      const r3 = 1.0 - Math.abs(Math.cos(x * 4.8 + z * 4.1));
-      const r4 = Math.sin(x * 11.2 - z * 9.6) * 0.08;
+      // Organic rock shelf profile (broader rocky outcrops, not spiky grid cones)
+      const shelf1 = Math.sin(x * 0.68 + z * 0.45) * 0.24;
+      const shelf2 = (1.0 - Math.abs(Math.sin(x * 1.45 - z * 0.95))) * 0.22;
+      const shelf3 = Math.cos(x * 3.1 + z * 2.6) * 0.06;
 
-      const crag = Math.pow(r1, 1.5) * 0.42 + Math.pow(r2, 1.7) * 0.28 + r3 * 0.12 + r4;
+      // Keep central plinth right at hooves (-1.08), sloping down toward foreground & edges
+      const centerPlinth = Math.exp(-((x - 0.1) ** 2) / 5.5 - (z ** 2) / 1.4);
+      const ridgeBand = Math.exp(-(z * z) / 5.0) * Math.exp(-(x * x) / 38.0);
+      const frontSlope = z > 0.25 ? (z - 0.25) * 0.28 : 0;
 
-      // Central deer-standing ridge stays near y = -1.24; slopes down toward foreground & sides
-      const centerPlinth = Math.exp(-((x - 0.2) ** 2) / 5.5 - (z ** 2) / 1.4);
-      const sideFalloff = Math.exp(-(x * x) / 36);
-      const frontDrop = z > 0.35 ? (z - 0.35) * 0.36 : 0;
-      const backDrop = z < -0.6 ? (-0.6 - z) * 0.24 : 0;
-
-      // Keep left/right UI zones low so text & buttons sit cleanly in dark void
-      const uiZoneLow = Math.exp(-((x + 4.4) ** 2) / 4.0) * 0.35 + Math.exp(-((x - 4.8) ** 2) / 4.0) * 0.35;
-
-      const cragAmp = THREE.MathUtils.lerp(0.85, 0.18, centerPlinth);
+      const amp = THREE.MathUtils.lerp(0.95, 0.2, centerPlinth);
       const y =
-        -1.56 +
-        sideFalloff * 0.32 +
-        centerPlinth * 0.22 +
-        crag * cragAmp -
-        frontDrop -
-        backDrop -
-        uiZoneLow;
+        -1.36 +
+        ridgeBand * 0.26 +
+        centerPlinth * 0.06 +
+        (shelf1 + shelf2 + shelf3) * amp -
+        frontSlope;
 
       pos.setY(i, y);
 
-      const heightNorm = THREE.MathUtils.clamp((y + 1.65) / 0.85, 0, 1);
-      tempColor.copy(colObsidian).lerp(colBasalt, heightNorm);
-
-      if (x < 0.8) {
-        tempColor.lerp(colWarmCrest, heightNorm * 0.58);
-      } else {
-        tempColor.lerp(colBlueCrest, heightNorm * 0.62);
-      }
-
+      const hNorm = THREE.MathUtils.clamp((y + 1.55) / 0.75, 0, 1);
+      tempColor.copy(colObsidian).lerp(colBasalt, hNorm);
       colors[i * 3] = tempColor.r;
       colors[i * 3 + 1] = tempColor.g;
       colors[i * 3 + 2] = tempColor.b;
@@ -245,54 +359,17 @@ export class JMEABannerScene {
     const ridgeMesh = new THREE.Mesh(geo, this.bannerRockMat);
     group.add(ridgeMesh);
 
-    // Add angular faceted basalt boulders flanking the central deer plinth
-    const boulderConfigs = [
-      { x: -1.9, y: -1.32, z: 0.45, r: 0.55, sx: 1.4, sy: 0.7, sz: 0.9, ry: 0.4, warm: true },
-      { x: -0.7, y: -1.38, z: 0.72, r: 0.42, sx: 1.6, sy: 0.55, sz: 0.8, ry: -0.5, warm: true },
-      { x: 0.7, y: -1.42, z: 0.68, r: 0.45, sx: 1.5, sy: 0.52, sz: 0.85, ry: 0.3, warm: false },
-      { x: 2.1, y: -1.32, z: 0.42, r: 0.58, sx: 1.4, sy: 0.68, sz: 0.9, ry: -0.7, warm: false },
-    ];
-
-    boulderConfigs.forEach((cfg) => {
-      const bGeo = new THREE.DodecahedronGeometry(cfg.r, 1);
-      const bPos = bGeo.attributes.position;
-      const bCol = new Float32Array(bPos.count * 3);
-
-      for (let i = 0; i < bPos.count; i++) {
-        const vx = bPos.getX(i);
-        const vy = bPos.getY(i);
-        const vz = bPos.getZ(i);
-        const jag = 0.78 + 0.34 * Math.sin(vx * 7.0 + vy * 5.0) * Math.cos(vz * 6.0);
-        bPos.setXYZ(i, vx * jag, vy * jag, vz * jag);
-
-        const c = colBasalt.clone();
-        if (vy > 0) c.lerp(cfg.warm ? colWarmCrest : colBlueCrest, 0.55);
-        bCol[i * 3] = c.r;
-        bCol[i * 3 + 1] = c.g;
-        bCol[i * 3 + 2] = c.b;
-      }
-
-      bGeo.setAttribute('color', new THREE.BufferAttribute(bCol, 3));
-      bGeo.computeVertexNormals();
-
-      const mesh = new THREE.Mesh(bGeo, this.bannerRockMat);
-      mesh.position.set(cfg.x, cfg.y, cfg.z);
-      mesh.scale.set(cfg.sx, cfg.sy, cfg.sz);
-      mesh.rotation.set(0.12, cfg.ry, -0.06);
-      group.add(mesh);
-    });
-
     return group;
   }
 
-  private buildMonumentAndCragRidge(): void {
+  private buildMonumentAndBasaltRidge(): void {
     this.materials = new MaterialLibrary();
     const builder = new SohraiSculptureBuilder(this.materials);
 
-    // Positioned slightly right of exact center so left copy has generous breathing room
+    // Centered horizontally, scaled so full hooves-to-antlers silhouette fits cleanly
     this.monumentGroup = new THREE.Group();
-    this.monumentGroup.position.set(0.22, 0.14, 0.1);
-    this.monumentGroup.scale.setScalar(this.config.isMobile ? 0.76 : 0.96);
+    this.monumentGroup.position.set(0.18, 0.0, 0.08);
+    this.monumentGroup.scale.setScalar(this.config.isMobile ? 0.68 : 0.8);
     this.scene.add(this.monumentGroup);
 
     this.leftDeer = builder.buildSohraiDeer({
@@ -326,7 +403,7 @@ export class JMEABannerScene {
     rightFoliage.scale.set(-0.85, 0.85, 0.85);
     this.monumentGroup.add(rightFoliage);
 
-    this.terrain = this.buildCragRidge();
+    this.terrain = this.buildBasaltRidge();
     this.scene.add(this.terrain);
 
     this.embers = new EmberParticleSystem(this.scene, this.config);
@@ -414,7 +491,7 @@ export class JMEABannerScene {
     this.embers.setPixelRatio(dpr);
 
     if (this.monumentGroup) {
-      this.monumentGroup.scale.setScalar(mobileNow ? 0.76 : 0.96);
+      this.monumentGroup.scale.setScalar(mobileNow ? 0.68 : 0.8);
     }
   }
 
@@ -439,8 +516,8 @@ export class JMEABannerScene {
 
       this.centerFoliage.rotation.z = Math.sin(elapsed * 0.7) * 0.015;
 
-      this.warmLeftLight.intensity = 18.0 + Math.sin(elapsed * 3.1) * 1.6;
-      this.centerWarmLight.intensity = 12.0 + Math.cos(elapsed * 2.7) * 1.2;
+      this.warmLeftLight.intensity = 22.0 + Math.sin(elapsed * 3.1) * 1.8;
+      this.centerWarmLight.intensity = 12.5 + Math.cos(elapsed * 2.7) * 1.2;
     }
 
     this.embers.update(elapsed, delta);
@@ -481,7 +558,9 @@ export class JMEABannerScene {
     });
 
     this.bannerRockMat.dispose();
-    this.rockBumpTex.dispose();
+    for (const tex of this.rockTextures) {
+      tex.dispose();
+    }
     this.materials.dispose();
 
     if (this.envRenderTarget) {
