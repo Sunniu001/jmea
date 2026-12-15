@@ -76,19 +76,19 @@ export function SohraiBannerCta({ onNavigateHome }: SohraiBannerCtaProps) {
           <a
             href="#membership"
             onClick={(e) => handleNav(e, 'membership')}
-            className="inline-flex min-w-[210px] items-center justify-center gap-2.5 rounded-full bg-[#f97316] px-6 py-3 text-[13px] font-semibold text-stone-950 shadow-lg shadow-orange-500/20 transition-all hover:bg-[#fb923c]"
+            className="inline-flex min-w-[210px] items-center justify-between gap-4 rounded-full border border-white/15 bg-[#1f0a24] px-6 py-3 text-[13px] font-semibold text-white shadow-lg transition-all hover:border-white/35 hover:bg-[#2d1035]"
           >
             <span>Become a Member</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
 
           <a
-            href="#about"
-            onClick={(e) => handleNav(e, 'about')}
-            className="inline-flex min-w-[210px] items-center justify-center gap-2.5 rounded-full border border-white/30 bg-[#0d0814]/65 px-6 py-3 text-[13px] font-medium text-white backdrop-blur-sm transition-all hover:border-white/60 hover:bg-white/10"
+            href="https://zurora.space"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-w-[210px] items-center justify-center rounded-full bg-[#fdf0df] px-6 py-3 text-[13px] font-semibold text-[#1f0a24] shadow-lg transition-all hover:bg-white"
           >
-            <span>Explore JMEA</span>
-            <span aria-hidden="true">&rarr;</span>
+            <span>Join Community</span>
           </a>
         </div>
       </div>
