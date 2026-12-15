@@ -106,15 +106,18 @@ export function SohraiHero() {
           </div>
 
           {/* Headline */}
-          <h1 className="font-sans text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.35rem] drop-shadow-[0_6px_30px_rgba(0,0,0,0.85)]">
-            Global Creative Technology, Rooted in Jharkhand&apos;s Cultural Heritage
+          <h1 className="font-sans text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.15rem] drop-shadow-[0_6px_30px_rgba(0,0,0,0.85)]">
+            The Unified Voice of Jharkhand&apos;s Media &amp; Entertainment Industry
           </h1>
 
           {/* Supporting Copy */}
-          <p className="mt-5 max-w-lg text-sm font-normal leading-relaxed text-stone-300/90 sm:text-[15.5px]">
-            The apex industry association advancing animation, VFX, gaming, XR, film, and
-            AI-assisted production across Jharkhand—connecting indigenous artistic lineages with
-            international studios and creative markets.
+          <p className="mt-5 max-w-xl text-sm font-normal leading-relaxed text-stone-300/90 sm:text-[15px]">
+            Bringing together Animation, VFX, Gaming, Comics, Film, Music, Performing Arts,
+            Broadcasting, Radio, Events, and emerging creative technologies. Through policy
+            advocacy, industry–academia collaboration, talent development, and technological
+            innovation, we celebrate Jharkhand&apos;s cultural heritage while creating equal
+            opportunities, fostering entrepreneurship, and attracting national and international
+            partnerships.
           </p>
 
           {/* Primary & Secondary Call-To-Actions */}
@@ -127,10 +130,10 @@ export function SohraiHero() {
             </a>
 
             <a
-              href="#avgc-jh"
+              href="#industries"
               className="interactive-el inline-flex items-center justify-center rounded-md border border-white/20 bg-white/[0.04] px-6 py-3 text-[13px] font-medium text-stone-100 backdrop-blur-sm transition-all hover:border-white/40 hover:bg-white/[0.09]"
             >
-              Explore AVGC-JH
+              Explore Industries
             </a>
           </div>
         </main>
