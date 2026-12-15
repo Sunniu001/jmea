@@ -60,14 +60,14 @@ export function SohraiBannerCta({ onNavigateHome }: SohraiBannerCtaProps) {
         {/* Left Copy */}
         <div className="max-w-sm lg:max-w-[380px]">
           <h2 className="font-sans text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl">
-            From Jharkhand,
+            From the Forests of
             <span className="block">
-              shaping the <span className="text-[#f59e0b]">creative future.</span>
+              Jharkhand, <span className="text-[#f59e0b]">to the World.</span>
             </span>
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-300/90">
-            A collective for the people, studios and institutions building media,
-            entertainment and creative technology.
+            A vibrant community of creators, storytellers and studios shaping media,
+            entertainment and creative technology from Jharkhand.
           </p>
         </div>
 
