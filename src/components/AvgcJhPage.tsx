@@ -1,74 +1,153 @@
-interface AvgcVertical {
-  code: string;
-  title: string;
-  description: string;
-}
+import { MEMBERSHIP_CATEGORIES, MembershipSlug } from '../data/memberships';
 
-const AVGC_VERTICALS: AvgcVertical[] = [
+const CORE_VERTICALS = [
   {
     code: '01',
-    title: 'Animation',
-    description:
-      'From feature animation to episodic IP, connecting studios, artists, and academies to build original animated storytelling from Jharkhand.',
+    name: 'Animation',
+    accent: '#e11d48',
+    detail:
+      '2D, 3D, stop-motion, and episodic IP—connecting studios, animators, and regional storytellers to craft original animated works.',
   },
   {
     code: '02',
-    title: 'Visual Effects',
-    description:
-      'Photoreal compositing, CGI environments, and global post-production pipelines backed by shared talent and render infrastructure.',
+    name: 'VFX',
+    accent: '#0284c7',
+    detail:
+      'Compositing, CGI environments, look-development, and post-production delivery pipelines built to global studio standards.',
   },
   {
     code: '03',
-    title: 'Gaming',
-    description:
-      'Indie game studios, real-time Unreal and Unity pipelines, narrative design, esports, and interactive cross-platform worlds.',
+    name: 'Gaming',
+    accent: '#eab308',
+    detail:
+      'Indie game studios, real-time Unreal and Unity development, narrative design, and interactive cross-platform worlds.',
   },
   {
     code: '04',
-    title: 'Comics & Graphic IP',
-    description:
-      'Independent publishers, sequential artists, and illustrators translating Jharkhand folklore and contemporary voices into global graphic IP.',
+    name: 'Comics',
+    accent: '#72290d',
+    detail:
+      'Graphic novels, sequential art, and visual IP adapting Jharkhand\u2019s folklore and contemporary stories for global readers.',
   },
   {
     code: '05',
-    title: 'Extended Reality (XR)',
-    description:
-      'AR, VR, spatial computing, and immersive installations preserving indigenous art forms and industrial heritage in real-time 3D.',
-  },
-  {
-    code: '06',
-    title: 'Artificial Intelligence',
-    description:
-      'Generative pre-visualization, pipeline automation, and creator-first ethical AI standards empowering regional studios.',
-  },
-  {
-    code: '07',
-    title: 'Virtual Production',
-    description:
-      'LED volume stages, motion capture labs, and real-time cinematography workflows bringing global production standards to Ranchi.',
-  },
-  {
-    code: '08',
-    title: 'Digital Content & IP',
-    description:
-      'Creators, sound designers, and interactive storytellers building sustainable, IP-driven digital media houses across Eastern India.',
+    name: 'XR',
+    accent: '#0f766e',
+    detail:
+      'Extended reality, AR/VR, virtual production, and spatial computing preserving living cultural heritage in real-time 3D.',
   },
 ];
 
-const REGIONAL_BOOTCAMPS = [
-  { city: 'Ranchi', focus: 'Unreal Engine, Virtual Production & Game Jam' },
-  { city: 'Jamshedpur', focus: 'Real-Time 3D, Industrial XR & Shader Craft' },
-  { city: 'Dhanbad', focus: 'VFX Compositing & Motion Capture Pipelines' },
-  { city: 'Bokaro', focus: 'Character Animation, Rigging & Storyboarding' },
-  { city: 'Hazaribagh', focus: 'Cultural IP Digitization & Folk Art Look-Dev' },
+const WHY_JHARKHAND_PILLARS = [
+  {
+    title: 'Living Visual Culture',
+    description:
+      'Sohrai, Khovar, Dokra, and Chhau offer an authentic, deeply rooted aesthetic language that can distinguish original IP on international stages.',
+  },
+  {
+    title: 'Emerging Technical & Artistic Talent',
+    description:
+      'A growing base of engineering graduates, fine-arts practitioners, and self-taught 3D/game creators across Ranchi, Jamshedpur, Dhanbad, and Bokaro.',
+  },
+  {
+    title: 'Greenfield Studio Opportunity',
+    description:
+      'Competitive operating costs and room to build purpose-built post-production, animation, and interactive studios without metro congestion.',
+  },
+  {
+    title: 'Untapped Regional Narratives',
+    description:
+      'Stories from Chotanagpur\u2019s forests, industrial towns, and folk traditions remain largely unexplored in global animation, games, and XR.',
+  },
+];
+
+const ECOSYSTEM_PILLARS = [
+  {
+    label: 'STUDIOS',
+    description:
+      'Supporting studio formation, pipeline readiness, and national/international co-production visibility.',
+  },
+  {
+    label: 'CREATORS',
+    description:
+      'Connecting independent animators, VFX artists, game developers, and comic creators with peer networks and projects.',
+  },
+  {
+    label: 'EDUCATION',
+    description:
+      'Aligning academic curricula with real-time tools, portfolio standards, and studio mentorship.',
+  },
+  {
+    label: 'INFRASTRUCTURE',
+    description:
+      'Advocating for shared render, motion-capture, and collaborative studio facilities across Jharkhand.',
+  },
+  {
+    label: 'INVESTMENT',
+    description:
+      'Facilitating dialogue with investors, publishers, and technology partners looking at Eastern India.',
+  },
+];
+
+const CONFIRMED_EVENTS = [
+  {
+    status: 'SCHEDULED',
+    date: 'MARCH 2027 \u2022 RANCHI',
+    title: 'Chotanagpur Indie Game & Interactive Jam',
+    description:
+      '48-hour rapid prototyping sprint in Ranchi building playable prototypes rooted in regional folklore and environmental storytelling.',
+  },
+  {
+    status: 'SCHEDULED',
+    date: 'DECEMBER 2027 \u2022 RANCHI',
+    title: 'Jharkhand AVGC-XR & Heritage IP Conclave',
+    description:
+      'Studio showcases, real-time Unreal/Blender masterclasses, investor roundtables, and tribal art-to-IP exhibitions.',
+  },
+];
+
+const PROPOSED_INITIATIVES = [
+  {
+    status: 'PROPOSED',
+    title: 'District AVGC-XR Skill Bootcamps',
+    description:
+      'Hands-on regional workshops in Blender, Unreal Engine, game art, and compositing across Ranchi, Jamshedpur, Dhanbad, and Bokaro.',
+  },
+  {
+    status: 'PROPOSED',
+    title: 'Campus-to-Studio Guild Bridge',
+    description:
+      'Industry-mentored capstone pipelines connecting educational organization members with JMEA studios for internships and live projects.',
+  },
+  {
+    status: 'PROPOSED',
+    title: 'Shared Production & Render Lab',
+    description:
+      'Feasibility roadmap for shared motion-capture, photogrammetry, and cloud-render access for emerging indie teams.',
+  },
+];
+
+const CONFIRMED_PARTNERS = [
+  { name: 'Zuraverse', logo: '/assets/partner-zuraverse.jpg', surface: 'bg-black' },
+  {
+    name: 'Vayuora Media Agency',
+    logo: '/assets/partner-vayuora.png',
+    surface: 'bg-white',
+  },
+  { name: 'GR8 Designs', logo: '/assets/partner-gr8designs.png', surface: 'bg-white' },
 ];
 
 interface AvgcJhPageProps {
   onNavigateHome: (sectionId?: string) => void;
   onNavigateContact: () => void;
+  onSelectMembership: (slug: MembershipSlug) => void;
 }
 
-export function AvgcJhPage({ onNavigateHome, onNavigateContact }: AvgcJhPageProps) {
+export function AvgcJhPage({
+  onNavigateHome,
+  onNavigateContact,
+  onSelectMembership,
+}: AvgcJhPageProps) {
   return (
     <main className="min-h-screen bg-[#120c18] pt-20 text-stone-100">
       {/* Top Breadcrumb Bar */}
@@ -80,62 +159,64 @@ export function AvgcJhPage({ onNavigateHome, onNavigateContact }: AvgcJhPageProp
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-stone-300 transition-colors hover:text-amber-300 cursor-pointer"
           >
             <span>&larr;</span>
-            <span>Back to Home</span>
+            <span>Back to JMEA Home</span>
           </button>
 
           <span className="font-mono text-[10.5px] tracking-[0.16em] uppercase text-stone-400">
-            RANCHI &bull; JAMSHEDPUR &bull; DHANBAD &bull; BOKARO
+            A DEDICATED VERTICAL OF JMEA
           </span>
         </div>
       </div>
 
-      {/* Hero Section */}
-      <section className="border-b border-white/10 bg-gradient-to-b from-[#160e20] to-[#120c18]">
+      {/* 01. HERO — AVGC-JH Identity + Central Proposition */}
+      <section className="relative overflow-hidden border-b border-[#d8c4ad] bg-[#f4e4cd] text-[#2b170e]">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-6">
-              <div className="flex items-center gap-2.5">
-                <span className="h-2 w-2 rounded-full bg-[#149e96]" />
-                <span className="font-mono text-[10.5px] font-medium tracking-[0.18em] uppercase text-stone-300">
-                  AVGC-JH &bull; JMEA FLAGSHIP VERTICAL
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#5c220c]/20 bg-[#fffaf2]/80 px-3.5 py-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#e11d48]" />
+                <span className="h-2 w-2 rounded-full bg-[#0284c7]" />
+                <span className="h-2 w-2 rounded-full bg-[#eab308]" />
+                <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#5c220c]">
+                  01 &bull; JMEA INDUSTRY VERTICAL
                 </span>
               </div>
 
-              <h1 className="mt-4 font-sans text-4xl font-bold leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl">
-                Imagine. Build.{' '}
-                <span className="text-amber-400">Show the world</span> from Jharkhand.
+              <h1 className="mt-5 font-sans text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-[#2b170e] sm:text-4xl lg:text-[2.75rem]">
+                Building Jharkhand into a destination for creative technology, digital
+                storytelling and the AVGC industry.
               </h1>
 
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-stone-300">
-                AVGC-JH is JMEA&apos;s dedicated industry vertical for Animation, Visual
-                Effects, Gaming, Comics, Extended Reality, and AI-assisted production—aligning
-                state policy, studio infrastructure, and regional talent for global markets.
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#5c3d2e]">
+                AVGC-JH is the dedicated Animation, Visual Effects, Gaming, Comics, and
+                Extended Reality vertical of the Jharkhand Media &amp; Entertainment Association
+                (JMEA)—uniting studio craft with Jharkhand&apos;s living cultural motifs.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => onNavigateHome('membership')}
-                  className="inline-flex items-center justify-center rounded-md bg-[#8b2612] px-6 py-3 text-[13px] font-semibold text-white transition-colors hover:bg-[#a22f18] cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-md bg-[#72290d] px-6 py-3 text-[13px] font-semibold text-white transition-colors hover:bg-[#8b2612] cursor-pointer"
                 >
-                  Become a Member
+                  Become a JMEA Member
                 </button>
-                <a
-                  href="https://zurora.space"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-md border border-white/25 bg-white/[0.04] px-6 py-3 text-[13px] font-medium text-stone-100 transition-colors hover:border-white/50 hover:bg-white/[0.09]"
+                <button
+                  type="button"
+                  onClick={onNavigateContact}
+                  className="inline-flex items-center justify-center rounded-md border border-[#5c220c]/30 bg-white/70 px-6 py-3 text-[13px] font-semibold text-[#2b170e] transition-colors hover:bg-white cursor-pointer"
                 >
-                  Join Community
-                </a>
+                  Collaborate with AVGC-JH
+                </button>
               </div>
             </div>
 
+            {/* Official AVGC-JH Logo Showcase */}
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#08050b] shadow-2xl">
+              <div className="overflow-hidden rounded-2xl border border-[#5c220c]/20 bg-[#ebd2b0] shadow-xl shadow-[#5c220c]/10">
                 <img
-                  src="/assets/avgc-studio.jpg"
-                  alt="AVGC-JH LED volume virtual production studio"
+                  src="/assets/avgc-jh-logo.jpg"
+                  alt="AVGC-JH Official Logo featuring JH tribal Sohrai motif"
                   className="aspect-[16/10] w-full object-cover"
                 />
               </div>
@@ -144,77 +225,81 @@ export function AvgcJhPage({ onNavigateHome, onNavigateContact }: AvgcJhPageProp
         </div>
       </section>
 
-      {/* About AVGC-JH + Snapshot Metrics */}
+      {/* 02. ABOUT AVGC-JH — Role, Mission & Vision */}
       <section className="border-b border-[#eadfd5] bg-[#FBF5ED] text-[#1c1614]">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-7">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
               <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
-                ABOUT AVGC-JH
+                02 &bull; ABOUT AVGC-JH
               </p>
-              <h2 className="mt-3 font-sans text-3xl font-bold leading-[1.14] tracking-[-0.02em] sm:text-4xl">
-                Building Jharkhand&apos;s Creative-Technology Ecosystem
+              <h2 className="mt-2.5 font-sans text-3xl font-bold leading-[1.14] tracking-[-0.02em] sm:text-4xl">
+                JMEA&apos;s Specialized Creative-Tech Vertical
               </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-[#5c514b]">
-                We represent the studios, independent creators, founders, educators, and
-                technologists shaping Jharkhand&apos;s next-generation digital media economy—bringing
-                global production standards to local teams while ensuring regional storytellers
-                can build sustainable careers at home.
+              <p className="mt-4 text-[14.5px] leading-relaxed text-[#5c514b]">
+                Operating within the institutional framework of JMEA, AVGC-JH serves as the
+                focused forum for studios, practitioners, educators, and technologists working
+                in Animation, VFX, Gaming, Comics, and Extended Reality across Jharkhand.
               </p>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="grid grid-cols-3 gap-4 rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-6">
-                <div>
-                  <p className="font-sans text-3xl font-bold text-[#992d17]">24</p>
-                  <p className="mt-1 text-xs text-[#5c514b]">Districts Reach</p>
-                </div>
-                <div>
-                  <p className="font-sans text-3xl font-bold text-[#0f766e]">08</p>
-                  <p className="mt-1 text-xs text-[#5c514b]">Core Verticals</p>
-                </div>
-                <div>
-                  <p className="font-sans text-3xl font-bold text-[#b45309]">04</p>
-                  <p className="mt-1 text-xs text-[#5c514b]">Regional Hubs</p>
-                </div>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+              <div className="rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-6">
+                <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#992d17]">
+                  OUR MISSION
+                </span>
+                <p className="mt-3 text-[14px] leading-relaxed text-[#463c37]">
+                  Strengthen studio capabilities, foster industry–academia skill pipelines,
+                  and represent Jharkhand&apos;s AVGC-XR practitioners in policy and market
+                  forums under JMEA.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-6">
+                <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#0f766e]">
+                  OUR VISION
+                </span>
+                <p className="mt-3 text-[14px] leading-relaxed text-[#463c37]">
+                  Position Jharkhand as a recognized, creator-first destination for digital
+                  storytelling, original IP, and creative technology in India and beyond.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 08 Core AVGC-JH Verticals */}
-      <section className="bg-[#FBF5ED] text-[#1c1614]">
+      {/* 03. INDUSTRY VERTICALS — Animation, VFX, Gaming, Comics, XR */}
+      <section className="border-b border-[#eadfd5] bg-[#FBF5ED] text-[#1c1614]">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
-              AVGC-JH VERTICALS
+              03 &bull; INDUSTRY VERTICALS
             </p>
             <h2 className="mt-2.5 font-sans text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-              Eight Disciplines Driving Digital Storytelling
+              Core AVGC-XR Disciplines
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {AVGC_VERTICALS.map((v) => (
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {CORE_VERTICALS.map((v) => (
               <article
                 key={v.code}
-                className="flex flex-col justify-between rounded-xl border border-[#e8dcd1] bg-[#fffcf9] p-6 transition-all duration-200 hover:border-[#cdb59f] hover:shadow-md"
+                className="flex flex-col justify-between rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-6"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-semibold text-[#992d17]">
                       {v.code}
                     </span>
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-[#7a6d65]">
-                      VERTICAL
-                    </span>
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: v.accent }}
+                      aria-hidden="true"
+                    />
                   </div>
-                  <h3 className="mt-3 font-sans text-[17px] font-bold text-[#1c1614]">
-                    {v.title}
-                  </h3>
+                  <h3 className="mt-4 font-sans text-lg font-bold text-[#1c1614]">{v.name}</h3>
                   <p className="mt-2.5 text-[13px] leading-relaxed text-[#5c514b]">
-                    {v.description}
+                    {v.detail}
                   </p>
                 </div>
               </article>
@@ -223,97 +308,319 @@ export function AvgcJhPage({ onNavigateHome, onNavigateContact }: AvgcJhPageProp
         </div>
       </section>
 
-      {/* Policy & Industry Snapshot (Dark Band) */}
-      <section className="border-y border-white/10 bg-[#120e0d] text-stone-100">
+      {/* 04. WHY JHARKHAND */}
+      <section className="bg-[#120e0d] text-stone-100">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
-              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#149e96]">
-                POLICY &amp; INFRASTRUCTURE
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#eab308]">
+                04 &bull; WHY JHARKHAND
               </p>
-              <h2 className="mt-3 font-sans text-3xl font-bold leading-[1.12] text-white sm:text-4xl">
-                Built for Global Co-Production from Jharkhand
+              <h2 className="mt-2.5 font-sans text-3xl font-bold leading-[1.14] text-white sm:text-4xl">
+                Cultural Depth Meets Emerging Digital Craft
               </h2>
               <p className="mt-4 text-[14.5px] leading-relaxed text-stone-300">
-                AVGC-JH works alongside policymakers, academic institutions, and industry
-                anchors to establish single-window production clearances, co-production
-                incentives, shared render and motion-capture labs, and studio incubation.
+                Jharkhand&apos;s artistic heritage and growing youth talent pool offer a
+                distinctive foundation for original studios and creative-tech enterprises.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="font-sans text-2xl font-bold text-amber-400 sm:text-3xl">
-                  ₹40k Cr
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+              {WHY_JHARKHAND_PILLARS.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <h3 className="font-sans text-base font-bold text-white">{item.title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-stone-300/85">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 05. ECOSYSTEM DEVELOPMENT */}
+      <section className="border-b border-[#eadfd5] bg-[#FBF5ED] text-[#1c1614]">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
+              05 &bull; ECOSYSTEM DEVELOPMENT
+            </p>
+            <h2 className="mt-2.5 font-sans text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
+              Five Building Blocks of a Sustainable Industry
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {ECOSYSTEM_PILLARS.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-5"
+              >
+                <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#992d17]">
+                  {item.label}
                 </p>
-                <p className="mt-1.5 text-xs text-stone-300">
-                  Projected Indian AVGC-XR market opportunity by 2030
+                <p className="mt-2.5 text-[13px] leading-relaxed text-[#5c514b]">
+                  {item.description}
                 </p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="font-sans text-2xl font-bold text-[#149e96] sm:text-3xl">
-                  20M+
-                </p>
-                <p className="mt-1.5 text-xs text-stone-300">
-                  Creative professionals globally across AVGC-XR pipelines
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="font-sans text-2xl font-bold text-white sm:text-3xl">
-                  04 Hubs
-                </p>
-                <p className="mt-1.5 text-xs text-stone-300">
-                  Ranchi, Jamshedpur, Dhanbad &amp; Bokaro talent corridors
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                <p className="font-sans text-2xl font-bold text-[#ef6c22] sm:text-3xl">
-                  100%
-                </p>
-                <p className="mt-1.5 text-xs text-stone-300">
-                  Creator-first IP &amp; ethical cultural heritage attribution
-                </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 06. SKILLS & EDUCATION + 07. POLICY & ADVOCACY */}
+      <section className="border-b border-[#eadfd5] bg-[#f7efe6] text-[#1c1614]">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {/* 06. Skills & Education */}
+            <div className="rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-7 sm:p-8">
+              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#0f766e]">
+                06 &bull; SKILLS &amp; EDUCATION
+              </p>
+              <h2 className="mt-2.5 font-sans text-2xl font-bold text-[#1c1614]">
+                Training, Workshops &amp; Industry–Academia Collaboration
+              </h2>
+              <p className="mt-3 text-[14px] leading-relaxed text-[#5c514b]">
+                Through JMEA&apos;s Educational Organization and Student membership pathways,
+                AVGC-JH connects universities, colleges, and training institutes directly with
+                studios for curriculum alignment, faculty orientation, live projects, and
+                internship exposure.
+              </p>
+              <button
+                type="button"
+                onClick={() => onSelectMembership('educational')}
+                className="mt-5 font-mono text-xs font-medium tracking-[0.14em] uppercase text-[#0f766e] hover:underline cursor-pointer"
+              >
+                Explore Educational Membership &rarr;
+              </button>
+            </div>
+
+            {/* 07. Policy & Advocacy */}
+            <div className="rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-7 sm:p-8">
+              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
+                07 &bull; POLICY &amp; ADVOCACY
+              </p>
+              <h2 className="mt-2.5 font-sans text-2xl font-bold text-[#1c1614]">
+                Industry Representation &amp; Policy Dialogue
+              </h2>
+              <p className="mt-3 text-[14px] leading-relaxed text-[#5c514b]">
+                AVGC-JH articulates the collective needs of Jharkhand&apos;s animation, VFX,
+                gaming, comics, and XR studios in industry consultations—advocating for
+                clearer production frameworks, studio incentives, and regional cluster
+                development.
+              </p>
+              <button
+                type="button"
+                onClick={onNavigateContact}
+                className="mt-5 font-mono text-xs font-medium tracking-[0.14em] uppercase text-[#992d17] hover:underline cursor-pointer"
+              >
+                Connect on Policy Working Groups &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 08. INITIATIVES & PROGRAMMES (Confirmed vs Proposed) */}
+      <section className="border-b border-[#eadfd5] bg-[#FBF5ED] text-[#1c1614]">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
+              08 &bull; INITIATIVES &amp; PROGRAMMES
+            </p>
+            <h2 className="mt-2.5 font-sans text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
+              Scheduled Programmes &amp; Proposed Roadmap
+            </h2>
+            <p className="mt-2.5 text-sm text-[#5c514b]">
+              Distinguishing confirmed JMEA calendar events from proposed ecosystem
+              programmes currently in planning.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Scheduled / Confirmed */}
+            <div className="space-y-4 lg:col-span-5">
+              <p className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#0f766e]">
+                SCHEDULED EVENTS
+              </p>
+              {CONFIRMED_EVENTS.map((ev) => (
+                <div
+                  key={ev.title}
+                  className="rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-6"
+                >
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.14em] uppercase">
+                    <span className="text-[#7a6d65]">{ev.date}</span>
+                    <span className="rounded bg-[#0f766e]/10 px-2 py-0.5 font-semibold text-[#0f766e]">
+                      {ev.status}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-sans text-base font-bold text-[#1c1614]">
+                    {ev.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-[#5c514b]">
+                    {ev.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Proposed Initiatives */}
+            <div className="space-y-4 lg:col-span-7">
+              <p className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#b45309]">
+                PROPOSED INITIATIVES (IN PLANNING)
+              </p>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                {PROPOSED_INITIATIVES.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-xl border border-dashed border-[#d7c4b2] bg-[#fffcf9]/80 p-5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-sans text-[15px] font-bold text-[#1c1614]">
+                        {item.title}
+                      </h3>
+                      <span className="shrink-0 rounded bg-[#b45309]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#b45309]">
+                        {item.status}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#5c514b]">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Regional Bootcamps & Contact CTA */}
-      <section className="bg-[#FBF5ED] text-[#1c1614]">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#eadfd5] pb-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
-                TALENT &amp; TRAINING CORRIDORS
-              </p>
-              <h2 className="mt-2 font-sans text-2xl font-bold sm:text-3xl">
-                District Bootcamps &amp; Studio Workshops
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={onNavigateContact}
-              className="font-mono text-xs font-medium tracking-[0.14em] uppercase text-[#992d17] hover:underline cursor-pointer"
-            >
-              Partner With AVGC-JH &rarr;
-            </button>
+      {/* 09. MEMBERSHIP — Official JMEA Categories */}
+      <section className="bg-[#120c18] text-stone-100">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#ef6c22]">
+              09 &bull; MEMBERSHIP
+            </p>
+            <h2 className="mt-2.5 font-sans text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+              Join AVGC-JH Through Official JMEA Membership
+            </h2>
+            <p className="mt-3 text-sm text-stone-300">
+              Participation in AVGC-JH is open to all studios, educational institutions,
+              professionals, students, and veterans registered under JMEA&apos;s five
+              official membership categories.
+            </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {REGIONAL_BOOTCAMPS.map((item) => (
-              <div
-                key={item.city}
-                className="rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-5"
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {MEMBERSHIP_CATEGORIES.map((cat) => (
+              <button
+                key={cat.slug}
+                type="button"
+                onClick={() => onSelectMembership(cat.slug)}
+                className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-5 text-left transition-colors hover:border-amber-400/45 cursor-pointer"
               >
-                <p className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[#992d17]">
-                  {item.city}
-                </p>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#5c514b]">
-                  {item.focus}
-                </p>
-              </div>
+                <div>
+                  <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-amber-400">
+                    {cat.shortLabel}
+                  </span>
+                  <h3 className="mt-2 font-sans text-[15px] font-bold text-white">
+                    {cat.name}
+                  </h3>
+                  <p className="mt-2 font-sans text-lg font-bold text-stone-100">
+                    {cat.fee}
+                  </p>
+                  <p className="text-[11px] text-stone-400">{cat.billingCycle}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-wider text-amber-300">
+                  <span>View Details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </span>
+              </button>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. LEADERSHIP & PARTNERS */}
+      <section className="border-t border-white/10 bg-[#0d0812] text-stone-200">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-amber-400">
+                10 &bull; LEADERSHIP &amp; PARTNERS
+              </p>
+              <h2 className="mt-2.5 font-sans text-2xl font-bold text-white sm:text-3xl">
+                Guided by JMEA Governance &amp; Ecosystem Studios
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-stone-300">
+                AVGC-JH operates under JMEA&apos;s Founders, Governing Council, and Core
+                Members alongside confirmed creative ecosystem partners.
+              </p>
+              <button
+                type="button"
+                onClick={() => onNavigateHome('team')}
+                className="mt-5 font-mono text-xs font-medium tracking-[0.14em] uppercase text-amber-300 hover:underline cursor-pointer"
+              >
+                View JMEA Leadership &amp; Team &rarr;
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-5 lg:col-span-7 lg:justify-end">
+              {CONFIRMED_PARTNERS.map((partner) => (
+                <div
+                  key={partner.name}
+                  className={`flex h-20 w-44 items-center justify-center overflow-hidden rounded-xl border border-white/15 p-3 ${partner.surface}`}
+                >
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. JOIN AVGC-JH — Membership & Collaboration CTA */}
+      <section className="bg-[#FBF5ED] text-[#1c1614]">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#e4d5c7] bg-[#f4e4cd] p-8 sm:p-10 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#72290d]">
+                11 &bull; JOIN AVGC-JH
+              </p>
+              <h2 className="mt-2 font-sans text-2xl font-bold text-[#2b170e] sm:text-3xl">
+                Build Jharkhand&apos;s Creative Technology Future Together
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#5c3d2e]">
+                Apply for JMEA membership, propose a workshop or studio collaboration, or
+                connect with peers across the creative community.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigateHome('membership')}
+                className="rounded-md bg-[#72290d] px-5 py-3 text-xs font-semibold tracking-wider uppercase text-white transition-colors hover:bg-[#8b2612] cursor-pointer"
+              >
+                Become a Member
+              </button>
+              <button
+                type="button"
+                onClick={onNavigateContact}
+                className="rounded-md border border-[#5c220c]/30 bg-white px-5 py-3 text-xs font-semibold tracking-wider uppercase text-[#2b170e] transition-colors hover:bg-[#fcf6f0] cursor-pointer"
+              >
+                Contact Secretariat
+              </button>
+            </div>
           </div>
         </div>
       </section>

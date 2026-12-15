@@ -116,6 +116,7 @@ export function App() {
           <AvgcJhPage
             onNavigateHome={handleNavigateHome}
             onNavigateContact={handleNavigateContact}
+            onSelectMembership={handleSelectMembership}
           />
           <PartnersAndFooter
             onNavigateHome={handleNavigateHome}
