@@ -153,7 +153,7 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
           backgroundSize: '24px 24px',
         }}
       >
-        <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
               <a
@@ -265,17 +265,19 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Jharkhand Cultural Footer Illustration */}
-          <div className="mt-10 flex justify-center">
-            <img
-              src="/assets/jharkhand-footer-art.jpg"
-              alt="Jharkhand cultural heritage illustration"
-              loading="lazy"
-              className="w-full max-w-6xl object-contain mix-blend-lighten opacity-95"
-            />
-          </div>
+        {/* Full-bleed Edge-to-Edge Jharkhand Cultural Footer Illustration */}
+        <div className="mt-10 w-full overflow-hidden">
+          <img
+            src="/assets/jharkhand-footer-art.jpg"
+            alt="Jharkhand cultural heritage illustration"
+            loading="lazy"
+            className="block w-full h-auto mix-blend-lighten opacity-95"
+          />
+        </div>
 
+        <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 lg:px-10">
           <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-stone-500 sm:flex-row sm:items-center">
             <span>
               &copy; {new Date().getFullYear()} Jharkhand Media &amp; Entertainment Association
