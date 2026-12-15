@@ -1,4 +1,5 @@
 import { MEMBERSHIP_CATEGORIES, MembershipSlug } from '../data/memberships';
+import { SohraiBannerCta } from './SohraiBannerCta';
 
 const ECOSYSTEM_PARTNERS = [
   {
@@ -138,6 +139,9 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
           </div>
         </div>
       </section>
+
+      {/* Super-Wide Sohrai 3D Pre-Footer Banner */}
+      <SohraiBannerCta onNavigateHome={onNavigateHome} />
 
       {/* Footer */}
       <footer id="contact" className="border-t border-white/10 bg-[#07040e] text-stone-400">
