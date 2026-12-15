@@ -88,6 +88,8 @@ interface EventItem {
   type: string;
   title: string;
   description: string;
+  image: string;
+  imageAlt: string;
   url?: string;
   ctaLabel?: string;
 }
@@ -100,32 +102,30 @@ const EVENTS: EventItem[] = [
     title: 'MERATV Film Festival 2026',
     description:
       'Independent cinema showcase at Audrey House celebrating regional stories, features, shorts, documentaries, mobile & AI films, with filmmaker masterclasses and MERATV OTT streaming opportunities.',
+    image: '/assets/event-meratv.png',
+    imageAlt: 'MERATV Film Festival 2026 at Audrey House, Ranchi',
     url: 'https://www.meratvfilmfestival.com',
     ctaLabel: 'Visit Festival Site',
   },
   {
-    date: 'DECEMBER 2026',
-    location: 'HAZARIBAGH',
-    type: 'FIELD RESIDENCY',
-    title: 'Sohrai & Khovar Photogrammetry Archive',
-    description:
-      'Collaborative documentation workshop with master artisans creating ethically licensed 3D surface and motif datasets.',
-  },
-  {
-    date: 'JANUARY 2027',
-    location: 'JAMSHEDPUR',
+    date: 'MARCH 2027',
+    location: 'RANCHI',
     type: 'GAME JAM',
     title: 'Chotanagpur Indie Game & Interactive Jam',
     description:
-      '48-hour rapid prototyping sprint building playable prototypes rooted in regional folklore and environmental storytelling.',
+      '48-hour rapid prototyping sprint in Ranchi building playable prototypes rooted in regional folklore and environmental storytelling.',
+    image: '/assets/event-game-jam.jpg',
+    imageAlt: 'Game developers collaborating at Chotanagpur Indie Game & Interactive Jam',
   },
   {
-    date: 'MARCH 2027',
+    date: 'DECEMBER 2027',
     location: 'RANCHI',
     type: 'FLAGSHIP SUMMIT',
     title: 'Jharkhand AVGC-XR & Heritage IP Conclave',
     description:
       'Three days of studio showcases, real-time Unreal/Blender masterclasses, investor roundtables, and tribal art-to-IP exhibitions.',
+    image: '/assets/event-avgc-conclave.jpg',
+    imageAlt: 'Jharkhand AVGC-XR & Heritage IP Conclave auditorium',
   },
 ];
 
@@ -187,38 +187,51 @@ export function InitiativesAndEvents() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch">
             {EVENTS.map((ev) => (
               <article
                 key={ev.title}
-                className="flex flex-col justify-between rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-6"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#e4d5c7] bg-[#fffcf9] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#cdb59f] hover:shadow-xl hover:shadow-[#1c1614]/[0.08] lg:flex-1 lg:hover:flex-[1.45]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#7a6d65]">
-                    <span>
-                      {ev.date} &bull; {ev.location}
-                    </span>
-                    <span className="shrink-0 rounded bg-[#992d17]/10 px-2 py-0.5 text-[#992d17]">
-                      {ev.type}
-                    </span>
+                  <div className="h-44 w-full overflow-hidden bg-[#efe4d8] transition-all duration-500 ease-out group-hover:h-56">
+                    <img
+                      src={ev.image}
+                      alt={ev.imageAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
                   </div>
-                  <h3 className="mt-4 font-sans text-lg font-bold leading-snug text-[#1c1614]">
-                    {ev.title}
-                  </h3>
-                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#5c514b]">
-                    {ev.description}
-                  </p>
+
+                  <div className="p-6 pb-0">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#7a6d65]">
+                      <span>
+                        {ev.date} &bull; {ev.location}
+                      </span>
+                      <span className="shrink-0 rounded bg-[#992d17]/10 px-2 py-0.5 text-[#992d17]">
+                        {ev.type}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-sans text-lg font-bold leading-snug text-[#1c1614]">
+                      {ev.title}
+                    </h3>
+                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#5c514b]">
+                      {ev.description}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 border-t border-[#eadfd5] pt-4">
-                  <a
-                    href={ev.url ?? '#membership'}
-                    target={ev.url ? '_blank' : undefined}
-                    rel={ev.url ? 'noopener noreferrer' : undefined}
-                    className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#1c1614] hover:text-[#992d17]"
-                  >
-                    {ev.ctaLabel ?? 'Register Interest'} &rarr;
-                  </a>
+                <div className="p-6 pt-5">
+                  <div className="border-t border-[#eadfd5] pt-4">
+                    <a
+                      href={ev.url ?? '#membership'}
+                      target={ev.url ? '_blank' : undefined}
+                      rel={ev.url ? 'noopener noreferrer' : undefined}
+                      className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#1c1614] transition-colors hover:text-[#992d17]"
+                    >
+                      {ev.ctaLabel ?? 'Register Interest'} &rarr;
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}
