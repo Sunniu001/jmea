@@ -2,8 +2,9 @@ import { useState } from 'react';
 
 const NAV_ITEMS = [
   { label: 'Industries', id: 'industries' },
-  { label: 'AVGC-JH', id: 'avgc-jh' },
   { label: 'About', id: 'about' },
+  { label: 'Team', id: 'team' },
+  { label: 'AVGC-JH', id: 'avgc-jh' },
   { label: 'Membership', id: 'membership' },
   { label: 'Events', id: 'events' },
   { label: 'Contact', id: 'contact' },

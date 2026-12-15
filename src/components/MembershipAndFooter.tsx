@@ -199,6 +199,15 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
                 </li>
                 <li>
                   <a
+                    href="#team"
+                    onClick={(e) => handleLinkClick(e, 'team')}
+                    className="hover:text-white"
+                  >
+                    Leadership &amp; Team
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="#initiatives"
                     onClick={(e) => handleLinkClick(e, 'initiatives')}
                     className="hover:text-white"

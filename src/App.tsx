@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { SohraiHero } from './components/SohraiHero';
 import { IndustryEcosystemSection } from './components/IndustryEcosystemSection';
 import { AboutSection } from './components/AboutSection';
+import { TeamSection } from './components/TeamSection';
 import { AvgcSpotlightSection } from './components/AvgcSpotlightSection';
 import { InitiativesAndEvents } from './components/InitiativesAndEvents';
 import { MembershipSection, PartnersAndFooter } from './components/MembershipAndFooter';
@@ -90,6 +91,7 @@ export function App() {
           <SohraiHero />
           <IndustryEcosystemSection />
           <AboutSection />
+          <TeamSection />
           <AvgcSpotlightSection />
           <InitiativesAndEvents />
           <MembershipSection onSelectMembership={handleSelectMembership} />
