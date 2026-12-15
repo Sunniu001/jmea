@@ -7,14 +7,15 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 import { createHeroSceneConfig, detectMobile, HeroSceneConfig } from './config';
 import { MaterialLibrary } from './MaterialLibrary';
+import { ProceduralTextureFactory } from './ProceduralTextureFactory';
 import { SohraiDeerRig, SohraiSculptureBuilder } from './SohraiSculptureBuilder';
-import { AlienTerrainBuilder } from './AlienTerrainBuilder';
 import { EmberParticleSystem } from './EmberParticleSystem';
 
 /**
  * Super-wide Three.js banner scene for the pre-footer CTA.
- * Uses the same Sohrai sculpture, terrain, lighting, and ember systems as the hero,
- * with no OrbitControls, no scroll/zoom, and only restrained horizontal cursor parallax.
+ * Positions the Sohrai deer proudly atop a sharp, craggy basalt ridge with
+ * fiery amber & electric-blue rock lighting, no OrbitControls, no scroll/zoom,
+ * and only restrained horizontal cursor parallax.
  */
 export class JMEABannerScene {
   private readonly container: HTMLElement;
@@ -30,8 +31,9 @@ export class JMEABannerScene {
   private mouseX = 0;
   private targetMouseX = 0;
 
-  private readonly baseCamPos = new THREE.Vector3(0, 0.26, 7.6);
-  private readonly lookTarget = new THREE.Vector3(0, 0.14, 0);
+  // Low, tight framing so the deer stand heroically atop the ridge from hooves to antlers
+  private readonly baseCamPos = new THREE.Vector3(0, 0.02, 5.45);
+  private readonly lookTarget = new THREE.Vector3(0.08, -0.04, 0);
 
   private renderer!: THREE.WebGLRenderer;
   private scene!: THREE.Scene;
@@ -41,6 +43,9 @@ export class JMEABannerScene {
   private bloomPass: UnrealBloomPass | null = null;
 
   private materials!: MaterialLibrary;
+  private rockBumpTex!: THREE.CanvasTexture;
+  private bannerRockMat!: THREE.MeshStandardMaterial;
+
   private monumentGroup!: THREE.Group;
   private leftDeer!: SohraiDeerRig;
   private rightDeer!: SohraiDeerRig;
@@ -61,7 +66,7 @@ export class JMEABannerScene {
     this.canvas = canvas;
 
     const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || 380;
+    const height = container.clientHeight || 420;
     this.config = createHeroSceneConfig(width);
 
     this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -70,11 +75,10 @@ export class JMEABannerScene {
     this.initRenderer(width, height);
     this.initSceneAndCamera(width, height);
     this.initLighting();
-    this.buildMonument();
+    this.buildMonumentAndCragRidge();
     this.initPostProcessing(width, height);
     this.bindEvents();
 
-    // Render one initial frame immediately so banner is crisp on first paint
     this.composer.render();
     this.animate();
   }
@@ -89,20 +93,20 @@ export class JMEABannerScene {
     this.renderer.setPixelRatio(this.config.dpr);
     this.renderer.setSize(width, height, false);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMappingExposure = 1.22;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
   }
 
   private initSceneAndCamera(width: number, height: number): void {
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#07040e');
-    this.scene.fog = new THREE.FogExp2('#080412', 0.055);
+    this.scene.background = new THREE.Color('#06030d');
+    this.scene.fog = new THREE.FogExp2('#070310', 0.048);
 
     const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
     const roomEnv = new RoomEnvironment();
     this.envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
     this.scene.environment = this.envRenderTarget.texture;
-    (this.scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 0.42;
+    (this.scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 0.52;
     roomEnv.dispose();
     pmremGenerator.dispose();
 
@@ -114,42 +118,181 @@ export class JMEABannerScene {
 
   private getFov(width: number, aspect: number): number {
     if (detectMobile(width)) return 46;
-    return aspect > 2.6 ? 31 : 35;
+    return aspect > 2.7 ? 33 : 36;
   }
 
   private initLighting(): void {
-    const hemiLight = new THREE.HemisphereLight('#2a3566', '#1b0d14', 0.55);
+    const hemiLight = new THREE.HemisphereLight('#1e2b58', '#14080a', 0.45);
     this.scene.add(hemiLight);
 
-    const blueKeyLight = new THREE.DirectionalLight('#2998ff', 4.6);
-    blueKeyLight.position.set(6.5, 4.8, 3.2);
+    // Strong Electric-Blue Key/Rim from Right
+    const blueKeyLight = new THREE.DirectionalLight('#258eff', 5.2);
+    blueKeyLight.position.set(6.5, 4.2, 2.8);
     this.scene.add(blueKeyLight);
 
-    const cyanRimLight = new THREE.DirectionalLight('#38bdf8', 3.4);
-    cyanRimLight.position.set(2.5, 3.5, -5.5);
+    // Secondary Cyan Rim Backlight
+    const cyanRimLight = new THREE.DirectionalLight('#38bdf8', 3.8);
+    cyanRimLight.position.set(2.8, 3.2, -5.0);
     this.scene.add(cyanRimLight);
 
-    this.warmLeftLight = new THREE.PointLight('#ff6b1a', 14.0, 14, 1.4);
-    this.warmLeftLight.position.set(-4.2, 0.8, 2.4);
+    // Fiery Amber-Orange Bounce Light illuminating left/center rock facets & deer bellies
+    this.warmLeftLight = new THREE.PointLight('#ff6a14', 18.0, 14, 1.35);
+    this.warmLeftLight.position.set(-2.6, -0.35, 2.2);
     this.scene.add(this.warmLeftLight);
 
-    this.centerWarmLight = new THREE.PointLight('#ff9429', 9.5, 9, 1.5);
-    this.centerWarmLight.position.set(0.15, -0.35, 1.35);
+    // Warm Golden Core Light between the deer and rock plinth
+    this.centerWarmLight = new THREE.PointLight('#ff9224', 12.0, 9, 1.45);
+    this.centerWarmLight.position.set(0.2, -0.55, 1.65);
     this.scene.add(this.centerWarmLight);
 
-    const backPurpleLight = new THREE.PointLight('#5b21b6', 11.0, 18, 1.3);
-    backPurpleLight.position.set(-1.5, 2.2, -4.5);
+    // Right-side low blue accent light to catch right-hand rock facets
+    const rightBlueRockLight = new THREE.PointLight('#1d7dfa', 14.0, 12, 1.4);
+    rightBlueRockLight.position.set(3.2, -0.4, 2.1);
+    this.scene.add(rightBlueRockLight);
+
+    // Deep Violet Back Glow
+    const backPurpleLight = new THREE.PointLight('#5b21b6', 10.0, 18, 1.3);
+    backPurpleLight.position.set(-1.2, 2.2, -4.5);
     this.scene.add(backPurpleLight);
   }
 
-  private buildMonument(): void {
+  /**
+   * Builds a sharp, faceted basalt rock ridge where the deer hooves rest
+   * cleanly on top of the central crest and the ridge slopes downward in front.
+   */
+  private buildCragRidge(): THREE.Group {
+    const group = new THREE.Group();
+
+    this.rockBumpTex = ProceduralTextureFactory.createRockTexture();
+    this.rockBumpTex.repeat.set(7, 4);
+
+    this.bannerRockMat = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.62,
+      metalness: 0.34,
+      bumpMap: this.rockBumpTex,
+      bumpScale: 0.18,
+      flatShading: true,
+    });
+
+    const width = 22;
+    const depth = 10;
+    const segX = 160;
+    const segZ = 72;
+
+    const geo = new THREE.PlaneGeometry(width, depth, segX, segZ);
+    geo.rotateX(-Math.PI / 2);
+
+    const pos = geo.attributes.position;
+    const colors = new Float32Array(pos.count * 3);
+
+    const colObsidian = new THREE.Color('#090512');
+    const colBasalt = new THREE.Color('#1c182a');
+    const colWarmCrest = new THREE.Color('#692814');
+    const colBlueCrest = new THREE.Color('#164e87');
+    const tempColor = new THREE.Color();
+
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const z = pos.getZ(i);
+
+      // Sharp ridged noise (inverted abs creates crisp rocky peaks & crevices)
+      const r1 = 1.0 - Math.abs(Math.sin(x * 0.95 + z * 0.55));
+      const r2 = 1.0 - Math.abs(Math.sin(x * 2.25 - z * 1.85 + 0.7));
+      const r3 = 1.0 - Math.abs(Math.cos(x * 4.8 + z * 4.1));
+      const r4 = Math.sin(x * 11.2 - z * 9.6) * 0.08;
+
+      const crag = Math.pow(r1, 1.5) * 0.42 + Math.pow(r2, 1.7) * 0.28 + r3 * 0.12 + r4;
+
+      // Central deer-standing ridge stays near y = -1.24; slopes down toward foreground & sides
+      const centerPlinth = Math.exp(-((x - 0.2) ** 2) / 5.5 - (z ** 2) / 1.4);
+      const sideFalloff = Math.exp(-(x * x) / 36);
+      const frontDrop = z > 0.35 ? (z - 0.35) * 0.36 : 0;
+      const backDrop = z < -0.6 ? (-0.6 - z) * 0.24 : 0;
+
+      // Keep left/right UI zones low so text & buttons sit cleanly in dark void
+      const uiZoneLow = Math.exp(-((x + 4.4) ** 2) / 4.0) * 0.35 + Math.exp(-((x - 4.8) ** 2) / 4.0) * 0.35;
+
+      const cragAmp = THREE.MathUtils.lerp(0.85, 0.18, centerPlinth);
+      const y =
+        -1.56 +
+        sideFalloff * 0.32 +
+        centerPlinth * 0.22 +
+        crag * cragAmp -
+        frontDrop -
+        backDrop -
+        uiZoneLow;
+
+      pos.setY(i, y);
+
+      const heightNorm = THREE.MathUtils.clamp((y + 1.65) / 0.85, 0, 1);
+      tempColor.copy(colObsidian).lerp(colBasalt, heightNorm);
+
+      if (x < 0.8) {
+        tempColor.lerp(colWarmCrest, heightNorm * 0.58);
+      } else {
+        tempColor.lerp(colBlueCrest, heightNorm * 0.62);
+      }
+
+      colors[i * 3] = tempColor.r;
+      colors[i * 3 + 1] = tempColor.g;
+      colors[i * 3 + 2] = tempColor.b;
+    }
+
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    geo.computeVertexNormals();
+
+    const ridgeMesh = new THREE.Mesh(geo, this.bannerRockMat);
+    group.add(ridgeMesh);
+
+    // Add angular faceted basalt boulders flanking the central deer plinth
+    const boulderConfigs = [
+      { x: -1.9, y: -1.32, z: 0.45, r: 0.55, sx: 1.4, sy: 0.7, sz: 0.9, ry: 0.4, warm: true },
+      { x: -0.7, y: -1.38, z: 0.72, r: 0.42, sx: 1.6, sy: 0.55, sz: 0.8, ry: -0.5, warm: true },
+      { x: 0.7, y: -1.42, z: 0.68, r: 0.45, sx: 1.5, sy: 0.52, sz: 0.85, ry: 0.3, warm: false },
+      { x: 2.1, y: -1.32, z: 0.42, r: 0.58, sx: 1.4, sy: 0.68, sz: 0.9, ry: -0.7, warm: false },
+    ];
+
+    boulderConfigs.forEach((cfg) => {
+      const bGeo = new THREE.DodecahedronGeometry(cfg.r, 1);
+      const bPos = bGeo.attributes.position;
+      const bCol = new Float32Array(bPos.count * 3);
+
+      for (let i = 0; i < bPos.count; i++) {
+        const vx = bPos.getX(i);
+        const vy = bPos.getY(i);
+        const vz = bPos.getZ(i);
+        const jag = 0.78 + 0.34 * Math.sin(vx * 7.0 + vy * 5.0) * Math.cos(vz * 6.0);
+        bPos.setXYZ(i, vx * jag, vy * jag, vz * jag);
+
+        const c = colBasalt.clone();
+        if (vy > 0) c.lerp(cfg.warm ? colWarmCrest : colBlueCrest, 0.55);
+        bCol[i * 3] = c.r;
+        bCol[i * 3 + 1] = c.g;
+        bCol[i * 3 + 2] = c.b;
+      }
+
+      bGeo.setAttribute('color', new THREE.BufferAttribute(bCol, 3));
+      bGeo.computeVertexNormals();
+
+      const mesh = new THREE.Mesh(bGeo, this.bannerRockMat);
+      mesh.position.set(cfg.x, cfg.y, cfg.z);
+      mesh.scale.set(cfg.sx, cfg.sy, cfg.sz);
+      mesh.rotation.set(0.12, cfg.ry, -0.06);
+      group.add(mesh);
+    });
+
+    return group;
+  }
+
+  private buildMonumentAndCragRidge(): void {
     this.materials = new MaterialLibrary();
     const builder = new SohraiSculptureBuilder(this.materials);
 
-    // Centered monument so left text and right CTA buttons frame the sculpture cleanly
+    // Positioned slightly right of exact center so left copy has generous breathing room
     this.monumentGroup = new THREE.Group();
-    this.monumentGroup.position.set(0, -0.04, 0);
-    this.monumentGroup.scale.setScalar(this.config.isMobile ? 0.72 : 0.88);
+    this.monumentGroup.position.set(0.22, 0.14, 0.1);
+    this.monumentGroup.scale.setScalar(this.config.isMobile ? 0.76 : 0.96);
     this.scene.add(this.monumentGroup);
 
     this.leftDeer = builder.buildSohraiDeer({
@@ -157,7 +300,7 @@ export class JMEABannerScene {
       mirror: false,
       invertPanelColors: false,
     });
-    this.leftDeer.root.position.set(-1.12, 0.05, 0.05);
+    this.leftDeer.root.position.set(-1.05, 0.05, 0.05);
     this.leftDeer.baseY = 0.05;
     this.monumentGroup.add(this.leftDeer.root);
 
@@ -166,8 +309,8 @@ export class JMEABannerScene {
       mirror: true,
       invertPanelColors: true,
     });
-    this.rightDeer.root.position.set(1.24, -0.12, -0.05);
-    this.rightDeer.baseY = -0.12;
+    this.rightDeer.root.position.set(1.18, -0.1, -0.05);
+    this.rightDeer.baseY = -0.1;
     this.monumentGroup.add(this.rightDeer.root);
 
     this.centerFoliage = builder.buildBotanicalCluster('center');
@@ -175,15 +318,15 @@ export class JMEABannerScene {
     this.monumentGroup.add(this.centerFoliage);
 
     const leftFoliage = builder.buildBotanicalCluster('belly');
-    leftFoliage.position.set(-1.38, -1.35, -0.04);
+    leftFoliage.position.set(-1.3, -1.35, -0.04);
     this.monumentGroup.add(leftFoliage);
 
     const rightFoliage = builder.buildBotanicalCluster('belly');
-    rightFoliage.position.set(1.12, -1.35, -0.08);
+    rightFoliage.position.set(1.06, -1.35, -0.08);
     rightFoliage.scale.set(-0.85, 0.85, 0.85);
     this.monumentGroup.add(rightFoliage);
 
-    this.terrain = AlienTerrainBuilder.build(this.materials.alienRock);
+    this.terrain = this.buildCragRidge();
     this.scene.add(this.terrain);
 
     this.embers = new EmberParticleSystem(this.scene, this.config);
@@ -271,7 +414,7 @@ export class JMEABannerScene {
     this.embers.setPixelRatio(dpr);
 
     if (this.monumentGroup) {
-      this.monumentGroup.scale.setScalar(mobileNow ? 0.72 : 0.88);
+      this.monumentGroup.scale.setScalar(mobileNow ? 0.76 : 0.96);
     }
   }
 
@@ -284,7 +427,6 @@ export class JMEABannerScene {
     const delta = Math.min(this.clock.getDelta(), 0.05);
     const elapsed = this.clock.getElapsedTime();
 
-    // Restrained horizontal cursor parallax only
     this.mouseX += (this.targetMouseX - this.mouseX) * 0.04;
 
     if (!this.prefersReducedMotion) {
@@ -297,14 +439,13 @@ export class JMEABannerScene {
 
       this.centerFoliage.rotation.z = Math.sin(elapsed * 0.7) * 0.015;
 
-      this.warmLeftLight.intensity = 14.0 + Math.sin(elapsed * 3.1) * 1.4;
-      this.centerWarmLight.intensity = 9.5 + Math.cos(elapsed * 2.7) * 1.1;
+      this.warmLeftLight.intensity = 18.0 + Math.sin(elapsed * 3.1) * 1.6;
+      this.centerWarmLight.intensity = 12.0 + Math.cos(elapsed * 2.7) * 1.2;
     }
 
     this.embers.update(elapsed, delta);
 
-    // Maintain banner composition with horizontal-only parallax
-    const targetCamX = this.mouseX * 0.28;
+    const targetCamX = this.mouseX * 0.25;
     this.camera.position.x += (targetCamX - this.camera.position.x) * 0.05;
     this.camera.position.y = this.baseCamPos.y;
     this.camera.position.z = this.baseCamPos.z;
@@ -339,6 +480,8 @@ export class JMEABannerScene {
       }
     });
 
+    this.bannerRockMat.dispose();
+    this.rockBumpTex.dispose();
     this.materials.dispose();
 
     if (this.envRenderTarget) {

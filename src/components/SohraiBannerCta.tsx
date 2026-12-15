@@ -37,7 +37,7 @@ export function SohraiBannerCta({ onNavigateHome }: SohraiBannerCtaProps) {
     <section
       ref={containerRef}
       aria-label="JMEA Creative Future Call to Action"
-      className="relative w-full overflow-hidden border-t border-white/10 bg-[#07040e] min-h-[340px] sm:min-h-[360px] lg:h-[380px]"
+      className="relative w-full overflow-hidden border-t border-white/10 bg-[#06030d] min-h-[360px] sm:min-h-[390px] lg:h-[420px]"
     >
       {/* Super-wide WebGL Canvas (passive, non-blocking for touch scroll) */}
       <canvas
@@ -58,7 +58,7 @@ export function SohraiBannerCta({ onNavigateHome }: SohraiBannerCtaProps) {
       {/* Foreground Content: Left Copy, Right Action Buttons */}
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between gap-8 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:px-10 lg:py-0">
         {/* Left Copy */}
-        <div className="max-w-md lg:max-w-lg">
+        <div className="max-w-sm lg:max-w-[380px]">
           <h2 className="font-sans text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl">
             From Jharkhand,
             <span className="block">
