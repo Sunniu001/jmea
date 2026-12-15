@@ -91,10 +91,10 @@ export function App() {
           <SohraiHero />
           <IndustryEcosystemSection />
           <AboutSection />
-          <TeamSection />
           <AvgcSpotlightSection />
           <InitiativesAndEvents />
           <MembershipSection onSelectMembership={handleSelectMembership} />
+          <TeamSection />
           <PartnersAndFooter />
         </>
       )}
