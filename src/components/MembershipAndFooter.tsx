@@ -273,7 +273,7 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
             src="/assets/jharkhand-footer-art.jpg"
             alt="Jharkhand cultural heritage illustration"
             loading="lazy"
-            className="block w-full h-auto mix-blend-lighten opacity-95"
+            className="block w-full h-auto mix-blend-lighten opacity-50"
           />
         </div>
 
