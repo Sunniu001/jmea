@@ -1,32 +1,4 @@
-const MEMBERSHIP_TIERS = [
-  {
-    tier: 'STUDIO & PRODUCTION HOUSE',
-    audience: 'Animation, VFX, Gaming & Film Studios',
-    perks: [
-      'Voting representation in JMEA & AVGC-JH policy councils',
-      'Access to state co-production delegations & global trade markets',
-      'Priority talent placement from JMEA-certified academies',
-    ],
-  },
-  {
-    tier: 'INDEPENDENT CREATOR & GUILD',
-    audience: '3D Artists, Illustrators, Sound Designers & Directors',
-    perks: [
-      'Discounted workshops, render lab hours & legal IP clinics',
-      'Inclusion in the official Jharkhand Creator Directory',
-      'Early access to fellowships, game jams & residencies',
-    ],
-  },
-  {
-    tier: 'ACADEMIC & ECOSYSTEM PARTNER',
-    audience: 'Universities, Polytechnics & Technology Providers',
-    perks: [
-      'Industry-validated AVGC-XR curriculum advisory',
-      'Co-hosted campus hackathons & masterclasses',
-      'Joint research initiatives in cultural heritage digitization',
-    ],
-  },
-];
+import { MEMBERSHIP_CATEGORIES, MembershipSlug } from '../data/memberships';
 
 const ECOSYSTEM_PARTNERS = [
   'JHARKHAND FILM & AVGC CELL',
@@ -37,64 +9,103 @@ const ECOSYSTEM_PARTNERS = [
   'BIT & NIT CREATIVE LABS',
 ];
 
-export function MembershipAndFooter() {
+interface MembershipSectionProps {
+  onSelectMembership: (slug: MembershipSlug) => void;
+}
+
+export function MembershipSection({ onSelectMembership }: MembershipSectionProps) {
   return (
-    <>
-      {/* Membership */}
-      <section id="membership" className="bg-[#120c18] text-stone-100">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#ef6c22]">
-                MEMBERSHIP
-              </p>
-              <h2 className="mt-3 font-sans text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl">
-                Join the Collective Shaping Jharkhand&apos;s Creative Future
-              </h2>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="text-sm leading-relaxed text-stone-300/85">
-                Whether you run a 50-seat VFX pipeline, ship indie games, or teach character
-                animation, JMEA gives your work institutional backing.
-              </p>
-            </div>
+    <section id="membership" className="bg-[#120c18] text-stone-100">
+      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#ef6c22]">
+              MEMBERSHIP
+            </p>
+            <h2 className="mt-3 font-sans text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl">
+              Join the Collective Shaping Jharkhand&apos;s Creative Future
+            </h2>
           </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {MEMBERSHIP_TIERS.map((item) => (
-              <div
-                key={item.tier}
-                className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-7 transition-colors hover:border-amber-400/35"
-              >
-                <div>
-                  <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-amber-400">
-                    {item.tier}
-                  </p>
-                  <h3 className="mt-2 font-sans text-lg font-bold text-white">
-                    {item.audience}
-                  </h3>
-                  <ul className="mt-5 space-y-3 border-t border-white/10 pt-5 text-[13.5px] text-stone-300">
-                    {item.perks.map((perk) => (
-                      <li key={perk} className="flex items-start gap-2.5">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ef6c22]" />
-                        <span>{perk}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <a
-                  href="#contact"
-                  className="mt-8 inline-flex items-center justify-center rounded-md bg-[#8b2612] px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-white transition-colors hover:bg-[#a22f18]"
-                >
-                  Apply for Membership
-                </a>
-              </div>
-            ))}
+          <div className="lg:col-span-5">
+            <p className="text-sm leading-relaxed text-stone-300/85">
+              Five membership pathways uniting studios, educational institutions, independent
+              professionals, students, and industry veterans across all Media &amp; Entertainment
+              disciplines.
+            </p>
           </div>
         </div>
-      </section>
 
+        {/* 5 Compact Membership Highlight Boxes */}
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {MEMBERSHIP_CATEGORIES.map((item) => (
+            <div
+              key={item.slug}
+              className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-amber-400/40"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-amber-400">
+                    {item.shortLabel}
+                  </span>
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-stone-300">
+                    {item.votingHighlight}
+                  </span>
+                </div>
+
+                <h3 className="mt-2.5 font-sans text-lg font-bold text-white">
+                  {item.name}
+                </h3>
+
+                <div className="mt-2 flex items-baseline gap-2">
+                  <span className="font-sans text-2xl font-bold text-white">{item.fee}</span>
+                  <span className="text-[11px] text-stone-400">{item.billingCycle}</span>
+                </div>
+
+                <p className="mt-1.5 text-xs text-stone-400">{item.audience}</p>
+
+                <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-[13px] text-stone-300">
+                  {item.highlights.map((highlight) => (
+                    <li key={highlight} className="flex items-start gap-2.5">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ef6c22]" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onSelectMembership(item.slug)}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#8b2612] px-4 py-2.5 text-xs font-semibold tracking-wider uppercase text-white transition-colors hover:bg-[#a22f18] cursor-pointer"
+              >
+                <span>View Full Details</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+interface PartnersAndFooterProps {
+  onNavigateHome?: (sectionId?: string) => void;
+}
+
+export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId?: string
+  ) => {
+    if (onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(sectionId);
+    }
+  };
+
+  return (
+    <>
       {/* Partners & Creative Ecosystem */}
       <section className="border-t border-white/10 bg-[#0d0812] text-stone-300">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
@@ -121,6 +132,7 @@ export function MembershipAndFooter() {
             <div className="md:col-span-5">
               <a
                 href="#top"
+                onClick={(e) => handleLinkClick(e, 'top')}
                 className="inline-flex focus:outline-none"
                 aria-label="JMEA — Jharkhand Media & Entertainment Association"
               >
@@ -145,33 +157,57 @@ export function MembershipAndFooter() {
               </p>
               <ul className="mt-4 space-y-2.5 text-xs">
                 <li>
-                  <a href="#industries" className="hover:text-white">
+                  <a
+                    href="#industries"
+                    onClick={(e) => handleLinkClick(e, 'industries')}
+                    className="hover:text-white"
+                  >
                     Industries
                   </a>
                 </li>
                 <li>
-                  <a href="#heritage" className="hover:text-white">
-                    Heritage
-                  </a>
-                </li>
-                <li>
-                  <a href="#avgc-jh" className="hover:text-white">
+                  <a
+                    href="#avgc-jh"
+                    onClick={(e) => handleLinkClick(e, 'avgc-jh')}
+                    className="hover:text-white"
+                  >
                     AVGC-JH
                   </a>
                 </li>
                 <li>
-                  <a href="#about" className="hover:text-white">
+                  <a
+                    href="#about"
+                    onClick={(e) => handleLinkClick(e, 'about')}
+                    className="hover:text-white"
+                  >
                     About JMEA
                   </a>
                 </li>
                 <li>
-                  <a href="#initiatives" className="hover:text-white">
+                  <a
+                    href="#initiatives"
+                    onClick={(e) => handleLinkClick(e, 'initiatives')}
+                    className="hover:text-white"
+                  >
                     Initiatives
                   </a>
                 </li>
                 <li>
-                  <a href="#events" className="hover:text-white">
+                  <a
+                    href="#events"
+                    onClick={(e) => handleLinkClick(e, 'events')}
+                    className="hover:text-white"
+                  >
                     Events &amp; News
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#membership"
+                    onClick={(e) => handleLinkClick(e, 'membership')}
+                    className="hover:text-white"
+                  >
+                    Membership
                   </a>
                 </li>
               </ul>

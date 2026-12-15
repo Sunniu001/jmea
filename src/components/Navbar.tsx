@@ -1,17 +1,31 @@
 import { useState } from 'react';
 
 const NAV_ITEMS = [
-  { label: 'Industries', href: '#industries' },
-  { label: 'Heritage', href: '#heritage' },
-  { label: 'AVGC-JH', href: '#avgc-jh' },
-  { label: 'About', href: '#about' },
-  { label: 'Membership', href: '#membership' },
-  { label: 'Events', href: '#events' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Industries', id: 'industries' },
+  { label: 'AVGC-JH', id: 'avgc-jh' },
+  { label: 'About', id: 'about' },
+  { label: 'Membership', id: 'membership' },
+  { label: 'Events', id: 'events' },
+  { label: 'Contact', id: 'contact' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onNavigateHome?: (sectionId?: string) => void;
+}
+
+export function Navbar({ onNavigateHome }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    setMobileOpen(false);
+    if (onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(sectionId);
+    }
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 border-b border-white/[0.08] bg-[#140f0d]/85 backdrop-blur-md">
@@ -19,6 +33,7 @@ export function Navbar() {
         {/* Official JMEA Horizontal Logo (dark BG version) */}
         <a
           href="#top"
+          onClick={(e) => handleNavClick(e, 'top')}
           className="inline-flex items-center focus:outline-none"
           aria-label="JMEA — Jharkhand Media & Entertainment Association"
         >
@@ -36,8 +51,9 @@ export function Navbar() {
         >
           {NAV_ITEMS.map((item) => (
             <a
-              key={item.href}
-              href={item.href}
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => handleNavClick(e, item.id)}
               className="transition-colors hover:text-white"
             >
               {item.label}
@@ -49,6 +65,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#membership"
+            onClick={(e) => handleNavClick(e, 'membership')}
             className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#8b2612] px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[#a22f18]"
           >
             Become a Member
@@ -78,9 +95,9 @@ export function Navbar() {
           <nav className="flex flex-col gap-3 text-sm text-stone-200">
             {NAV_ITEMS.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => handleNavClick(e, item.id)}
                 className="py-1 transition-colors hover:text-white"
               >
                 {item.label}
@@ -88,7 +105,7 @@ export function Navbar() {
             ))}
             <a
               href="#membership"
-              onClick={() => setMobileOpen(false)}
+              onClick={(e) => handleNavClick(e, 'membership')}
               className="mt-2 inline-flex items-center justify-center rounded-md bg-[#8b2612] px-4 py-2.5 text-center text-sm font-semibold text-white"
             >
               Become a Member
