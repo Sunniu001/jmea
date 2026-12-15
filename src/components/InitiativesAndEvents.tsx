@@ -129,7 +129,11 @@ const EVENTS: EventItem[] = [
   },
 ];
 
-export function InitiativesAndEvents() {
+interface InitiativesAndEventsProps {
+  onNavigateContact?: () => void;
+}
+
+export function InitiativesAndEvents({ onNavigateContact }: InitiativesAndEventsProps) {
   return (
     <>
       {/* Six Pillars (Image 3 Bottom Half) */}
@@ -180,7 +184,13 @@ export function InitiativesAndEvents() {
               </h2>
             </div>
             <a
-              href="#contact"
+              href="#/contact"
+              onClick={(e) => {
+                if (onNavigateContact) {
+                  e.preventDefault();
+                  onNavigateContact();
+                }
+              }}
               className="font-mono text-xs font-medium tracking-[0.14em] uppercase text-[#992d17] hover:underline"
             >
               Submit an Event &rarr;

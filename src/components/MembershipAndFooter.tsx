@@ -101,13 +101,22 @@ export function MembershipSection({ onSelectMembership }: MembershipSectionProps
 
 interface PartnersAndFooterProps {
   onNavigateHome?: (sectionId?: string) => void;
+  onNavigateContact?: () => void;
 }
 
-export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
+export function PartnersAndFooter({
+  onNavigateHome,
+  onNavigateContact,
+}: PartnersAndFooterProps) {
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     sectionId?: string
   ) => {
+    if (sectionId === 'contact' && onNavigateContact) {
+      e.preventDefault();
+      onNavigateContact();
+      return;
+    }
     if (onNavigateHome) {
       e.preventDefault();
       onNavigateHome(sectionId);
@@ -262,6 +271,18 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
                 <p className="text-stone-500">
                   Industry Partnerships &bull; Membership Desk &bull; Press
                 </p>
+                {onNavigateContact && (
+                  <p className="pt-2">
+                    <a
+                      href="#/contact"
+                      onClick={(e) => handleLinkClick(e, 'contact')}
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-stone-200 hover:text-amber-300"
+                    >
+                      <span>Open Contact Page</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </p>
+                )}
               </div>
             </div>
           </div>

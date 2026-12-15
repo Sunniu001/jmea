@@ -3,30 +3,43 @@ import { Navbar } from './components/Navbar';
 import { SohraiHero } from './components/SohraiHero';
 import { IndustryEcosystemSection } from './components/IndustryEcosystemSection';
 import { AboutSection } from './components/AboutSection';
-import { TeamSection } from './components/TeamSection';
 import { AvgcSpotlightSection } from './components/AvgcSpotlightSection';
 import { InitiativesAndEvents } from './components/InitiativesAndEvents';
 import { MembershipSection, PartnersAndFooter } from './components/MembershipAndFooter';
+import { TeamSection } from './components/TeamSection';
 import { MembershipDetailPage } from './components/MembershipDetailPage';
+import { ContactPage } from './components/ContactPage';
 import { getMembershipBySlug, MembershipSlug } from './data/memberships';
 
-function parseMembershipFromHash(hash: string): MembershipSlug | null {
+type AppRoute =
+  | { view: 'home' }
+  | { view: 'membership'; slug: MembershipSlug }
+  | { view: 'contact' };
+
+function parseRouteFromHash(hash: string): AppRoute {
+  if (/^#\/contact\/?$/i.test(hash)) {
+    return { view: 'contact' };
+  }
   const match = hash.match(/^#\/membership\/([a-z-]+)$/i);
-  if (!match) return null;
-  const found = getMembershipBySlug(match[1].toLowerCase());
-  return found ? found.slug : null;
+  if (match) {
+    const found = getMembershipBySlug(match[1].toLowerCase());
+    if (found) {
+      return { view: 'membership', slug: found.slug };
+    }
+  }
+  return { view: 'home' };
 }
 
 export function App() {
-  const [activeMembershipSlug, setActiveMembershipSlug] = useState<MembershipSlug | null>(() =>
-    parseMembershipFromHash(window.location.hash)
+  const [route, setRoute] = useState<AppRoute>(() =>
+    parseRouteFromHash(window.location.hash)
   );
 
   useEffect(() => {
     const onHashChange = () => {
-      const slug = parseMembershipFromHash(window.location.hash);
-      setActiveMembershipSlug(slug);
-      if (slug) {
+      const next = parseRouteFromHash(window.location.hash);
+      setRoute(next);
+      if (next.view !== 'home') {
         window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       }
     };
@@ -36,15 +49,21 @@ export function App() {
 
   const handleSelectMembership = useCallback((slug: MembershipSlug) => {
     window.location.hash = `#/membership/${slug}`;
-    setActiveMembershipSlug(slug);
+    setRoute({ view: 'membership', slug });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const handleNavigateContact = useCallback(() => {
+    window.location.hash = '#/contact';
+    setRoute({ view: 'contact' });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
   const handleNavigateHome = useCallback(
     (sectionId?: string) => {
-      const wasOnDetail = activeMembershipSlug !== null;
-      if (wasOnDetail) {
-        setActiveMembershipSlug(null);
+      const wasSubpage = route.view !== 'home';
+      if (wasSubpage) {
+        setRoute({ view: 'home' });
         window.history.replaceState(null, '', sectionId ? `#${sectionId}` : '#top');
       }
 
@@ -57,7 +76,7 @@ export function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         };
-        if (wasOnDetail) {
+        if (wasSubpage) {
           requestAnimationFrame(() => requestAnimationFrame(scrollToTarget));
         } else {
           scrollToTarget();
@@ -66,25 +85,39 @@ export function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
-    [activeMembershipSlug]
+    [route.view]
   );
 
-  const activeCategory = activeMembershipSlug
-    ? getMembershipBySlug(activeMembershipSlug)
-    : undefined;
+  const activeCategory =
+    route.view === 'membership' ? getMembershipBySlug(route.slug) : undefined;
+  const isSubpage = route.view !== 'home';
 
   return (
     <div id="top" className="min-h-screen w-full">
-      <Navbar onNavigateHome={activeCategory ? handleNavigateHome : undefined} />
+      <Navbar
+        onNavigateHome={isSubpage ? handleNavigateHome : undefined}
+        onNavigateContact={handleNavigateContact}
+      />
 
-      {activeCategory ? (
+      {route.view === 'contact' ? (
+        <>
+          <ContactPage onNavigateHome={handleNavigateHome} />
+          <PartnersAndFooter
+            onNavigateHome={handleNavigateHome}
+            onNavigateContact={handleNavigateContact}
+          />
+        </>
+      ) : activeCategory ? (
         <>
           <MembershipDetailPage
             category={activeCategory}
             onNavigateHome={handleNavigateHome}
             onSelectMembership={handleSelectMembership}
           />
-          <PartnersAndFooter onNavigateHome={handleNavigateHome} />
+          <PartnersAndFooter
+            onNavigateHome={handleNavigateHome}
+            onNavigateContact={handleNavigateContact}
+          />
         </>
       ) : (
         <>
@@ -92,10 +125,10 @@ export function App() {
           <IndustryEcosystemSection />
           <AboutSection />
           <AvgcSpotlightSection />
-          <InitiativesAndEvents />
+          <InitiativesAndEvents onNavigateContact={handleNavigateContact} />
           <MembershipSection onSelectMembership={handleSelectMembership} />
           <TeamSection />
-          <PartnersAndFooter />
+          <PartnersAndFooter onNavigateContact={handleNavigateContact} />
         </>
       )}
     </div>
