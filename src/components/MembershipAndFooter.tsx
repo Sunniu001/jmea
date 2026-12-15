@@ -266,14 +266,14 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
             </div>
           </div>
 
-          {/* Monumental JHARKHAND Watermark */}
-          <div
-            className="mt-12 select-none overflow-hidden text-center"
-            aria-hidden="true"
-          >
-            <p className="font-sans text-[13vw] font-extrabold leading-[0.88] tracking-[0.06em] uppercase bg-gradient-to-b from-white/[0.085] to-white/[0.01] bg-clip-text text-transparent sm:text-[12vw] lg:text-[9.5rem] xl:text-[10.5rem]">
-              JHARKHAND
-            </p>
+          {/* Jharkhand Cultural Footer Illustration */}
+          <div className="mt-10 flex justify-center">
+            <img
+              src="/assets/jharkhand-footer-art.jpg"
+              alt="Jharkhand cultural heritage illustration"
+              loading="lazy"
+              className="w-full max-w-6xl object-contain mix-blend-lighten opacity-95"
+            />
           </div>
 
           <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-stone-500 sm:flex-row sm:items-center">
