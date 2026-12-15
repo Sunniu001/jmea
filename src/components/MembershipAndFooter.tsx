@@ -94,12 +94,12 @@ export function MembershipSection({ onSelectMembership }: MembershipSectionProps
             </div>
           ))}
 
-          {/* 6th Card: Exclusive 3-Year Offer & Joining Fee (after Lifetime Membership) */}
+          {/* 6th Card: Early Joining Members Discount (after Lifetime Membership) */}
           <div className="flex flex-col justify-between rounded-xl border border-amber-500/25 bg-white/[0.03] p-6">
             <div>
-              {/* 50% Exclusive Offer Highlight */}
+              {/* 50% Early Joining Offer Highlight */}
               <div
-                className="rounded-lg p-5 text-white shadow-inner"
+                className="rounded-lg p-6 text-white shadow-inner"
                 style={{
                   background:
                     'linear-gradient(135deg, #d98a2b 0%, #b8491e 55%, #72290d 100%)',
@@ -110,39 +110,30 @@ export function MembershipSection({ onSelectMembership }: MembershipSectionProps
                     50%
                   </span>
                   <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#120c18]/90">
-                    EXCLUSIVE OFFER
+                    EARLY JOINING OFFER
                   </span>
                 </div>
-                <p className="mt-2 text-[13px] font-medium leading-relaxed text-white/95">
-                  50% reduction on 3-year memberships for Professional, Corporate, and
-                  Educational annual members.
+                <p className="mt-3 text-[13.5px] font-medium leading-relaxed text-white/95">
+                  Early joining members discount—50% reduction for members enrolling over the
+                  next 6–8 months across Professional, Corporate, and Educational categories.
                 </p>
               </div>
 
-              {/* One-Time Joining Fee */}
-              <div className="mt-5 rounded-lg border border-white/10 bg-[#0d0812]/80 p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-stone-400">
-                      ONE-TIME JOINING FEE
-                    </p>
-                    <p className="mt-1 font-sans text-2xl font-bold text-white">
-                      ₹2,500<span className="text-amber-400">*</span>
-                    </p>
-                  </div>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-400/25 bg-amber-400/10 font-sans text-lg font-bold text-amber-300">
-                    ₹
-                  </span>
-                </div>
-                <p className="mt-2 text-[12px] text-stone-400">
-                  Applicable to all categories, in addition to membership fee.
-                </p>
-              </div>
+              <ul className="mt-5 space-y-2.5 text-[13px] text-stone-300">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ef6c22]" />
+                  <span>Available for early-bird enrollments for the next 6–8 months</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ef6c22]" />
+                  <span>Full membership benefits &amp; voting rights included</span>
+                </li>
+              </ul>
             </div>
 
             <p className="mt-5 border-t border-white/10 pt-4 text-[11.5px] leading-relaxed text-stone-400">
-              *Membership is valid for the Financial Year and is not based on the date of
-              joining.
+              *Valid for early-joining members enrolling within the next 6–8 months.
+              Membership is valid for the Financial Year.
             </p>
           </div>
         </div>
