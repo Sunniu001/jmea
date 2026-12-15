@@ -164,32 +164,37 @@ export class JMEACinematicHero {
   }
 
   private initLighting(): void {
-    // 1. Subtle deep indigo ambient fill
-    const hemiLight = new THREE.HemisphereLight('#2a3566', '#1b0d14', 0.55);
+    // 1. Subtle deep indigo ambient fill (kept low so rock crevices stay obsidian)
+    const hemiLight = new THREE.HemisphereLight('#1a244d', '#090408', 0.24);
     this.scene.add(hemiLight);
 
     // 2. Strong Electric-Blue Directional Key/Rim Light from the Right-Top
-    this.blueKeyLight = new THREE.DirectionalLight('#2998ff', 4.6);
+    this.blueKeyLight = new THREE.DirectionalLight('#258eff', 5.2);
     this.blueKeyLight.position.set(6.5, 4.8, 3.2);
     this.scene.add(this.blueKeyLight);
 
     // 3. Secondary Cyan Rim Backlight to sculpt the gunmetal silhouettes
-    this.cyanRimLight = new THREE.DirectionalLight('#38bdf8', 3.4);
+    this.cyanRimLight = new THREE.DirectionalLight('#38bdf8', 3.6);
     this.cyanRimLight.position.set(2.5, 3.5, -5.5);
     this.scene.add(this.cyanRimLight);
 
     // 4. Warm Ember-Orange Key/Bounce Light from the Left & Under-Belly
-    this.warmLeftLight = new THREE.PointLight('#ff6b1a', 14.0, 14, 1.4);
-    this.warmLeftLight.position.set(-4.2, 0.8, 2.4);
+    this.warmLeftLight = new THREE.PointLight('#ff6310', 20.0, 14, 1.4);
+    this.warmLeftLight.position.set(-3.2, 0.35, 2.4);
     this.scene.add(this.warmLeftLight);
 
     // 5. Warm Golden Core Point Light between the two deer
-    this.centerWarmLight = new THREE.PointLight('#ff9429', 9.5, 9, 1.5);
+    this.centerWarmLight = new THREE.PointLight('#ff9429', 11.5, 9, 1.5);
     this.centerWarmLight.position.set(0.15, -0.35, 1.35);
     this.scene.add(this.centerWarmLight);
 
-    // 6. Subtle Purple Atmospheric Back Glow
-    const backPurpleLight = new THREE.PointLight('#5b21b6', 11.0, 18, 1.3);
+    // 6. Right-side low electric-blue raking light across basalt ridges
+    const rightBlueRockLight = new THREE.PointLight('#1478ff', 18.0, 12, 1.45);
+    rightBlueRockLight.position.set(3.2, -0.35, 2.2);
+    this.scene.add(rightBlueRockLight);
+
+    // 7. Subtle Purple Atmospheric Back Glow
+    const backPurpleLight = new THREE.PointLight('#5b21b6', 10.0, 18, 1.3);
     backPurpleLight.position.set(-1.5, 2.2, -4.5);
     this.scene.add(backPurpleLight);
   }
@@ -381,8 +386,8 @@ export class JMEACinematicHero {
       this.centerFoliage.rotation.z = Math.sin(elapsed * 0.7) * 0.015;
 
       const pulse = this.embers.pulseBoost * 8.0;
-      this.warmLeftLight.intensity = 14.0 + Math.sin(elapsed * 3.1) * 1.4 + pulse;
-      this.centerWarmLight.intensity = 9.5 + Math.cos(elapsed * 2.7) * 1.1 + pulse * 0.7;
+      this.warmLeftLight.intensity = 20.0 + Math.sin(elapsed * 3.1) * 1.6 + pulse;
+      this.centerWarmLight.intensity = 11.5 + Math.cos(elapsed * 2.7) * 1.1 + pulse * 0.7;
     }
 
     // Update floating embers & sparks

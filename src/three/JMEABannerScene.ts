@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 import { createHeroSceneConfig, detectMobile, HeroSceneConfig } from './config';
 import { MaterialLibrary } from './MaterialLibrary';
+import { ProceduralTextureFactory } from './ProceduralTextureFactory';
 import { SohraiDeerRig, SohraiSculptureBuilder } from './SohraiSculptureBuilder';
 import { EmberParticleSystem } from './EmberParticleSystem';
 
@@ -156,146 +157,13 @@ export class JMEABannerScene {
   }
 
   /**
-   * Generates a procedural 512x512 tangent-space rock normal map, roughness map,
-   * and dark basalt albedo map using multi-scale mineral grain & fracture crevices.
-   */
-  private createBasaltMaps(): {
-    map: THREE.CanvasTexture;
-    normalMap: THREE.CanvasTexture;
-    roughnessMap: THREE.CanvasTexture;
-  } {
-    const size = 512;
-    const heightField = new Float32Array(size * size);
-
-    // Base multi-octave periodic mineral heightfield
-    for (let y = 0; y < size; y++) {
-      const ny = (y / size) * Math.PI * 2;
-      for (let x = 0; x < size; x++) {
-        const nx = (x / size) * Math.PI * 2;
-        const h1 = 1.0 - Math.abs(Math.sin(nx * 2.0 + Math.cos(ny * 2.0)));
-        const h2 = 1.0 - Math.abs(Math.sin(nx * 5.0 - ny * 4.0));
-        const h3 = Math.sin(nx * 11.0 + ny * 9.0) * 0.5 + 0.5;
-        const micro = Math.sin(nx * 29.0) * Math.cos(ny * 31.0) * 0.5 + 0.5;
-        heightField[y * size + x] =
-          h1 * 0.45 + h2 * 0.28 + h3 * 0.17 + micro * 0.1;
-      }
-    }
-
-    // Add sharp fracture veins via canvas, then sample into heightField
-    const crackCanvas = document.createElement('canvas');
-    crackCanvas.width = size;
-    crackCanvas.height = size;
-    const cCtx = crackCanvas.getContext('2d');
-    if (cCtx) {
-      cCtx.fillStyle = '#808080';
-      cCtx.fillRect(0, 0, size, size);
-      for (let i = 0; i < 180; i++) {
-        let cx = Math.random() * size;
-        let cy = Math.random() * size;
-        cCtx.strokeStyle = i % 3 === 0 ? 'rgba(20,20,20,0.65)' : 'rgba(220,220,220,0.3)';
-        cCtx.lineWidth = 1.2 + Math.random() * 2.2;
-        cCtx.beginPath();
-        cCtx.moveTo(cx, cy);
-        for (let s = 0; s < 6; s++) {
-          cx += (Math.random() - 0.5) * 48;
-          cy += (Math.random() - 0.5) * 32;
-          cCtx.lineTo(cx, cy);
-        }
-        cCtx.stroke();
-      }
-      const cData = cCtx.getImageData(0, 0, size, size).data;
-      for (let i = 0; i < size * size; i++) {
-        heightField[i] = heightField[i] * 0.65 + (cData[i * 4] / 255) * 0.35;
-      }
-    }
-
-    // Build tangent-space NormalMap using Sobel filter + Albedo & Roughness canvases
-    const normalCanvas = document.createElement('canvas');
-    normalCanvas.width = size;
-    normalCanvas.height = size;
-    const nCtx = normalCanvas.getContext('2d')!;
-    const nImg = nCtx.createImageData(size, size);
-
-    const albedoCanvas = document.createElement('canvas');
-    albedoCanvas.width = size;
-    albedoCanvas.height = size;
-    const aCtx = albedoCanvas.getContext('2d')!;
-    const aImg = aCtx.createImageData(size, size);
-
-    const roughCanvas = document.createElement('canvas');
-    roughCanvas.width = size;
-    roughCanvas.height = size;
-    const rCtx = roughCanvas.getContext('2d')!;
-    const rImg = rCtx.createImageData(size, size);
-
-    const strength = 4.2;
-    const sample = (x: number, y: number) =>
-      heightField[((y + size) % size) * size + ((x + size) % size)];
-
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        const tl = sample(x - 1, y - 1);
-        const t = sample(x, y - 1);
-        const tr = sample(x + 1, y - 1);
-        const l = sample(x - 1, y);
-        const r = sample(x + 1, y);
-        const bl = sample(x - 1, y + 1);
-        const b = sample(x, y + 1);
-        const br = sample(x + 1, y + 1);
-
-        const dX = tr + 2 * r + br - (tl + 2 * l + bl);
-        const dY = bl + 2 * b + br - (tl + 2 * t + tr);
-        const nx = -dX * strength;
-        const ny = -dY * strength;
-        const nz = 1.0;
-        const len = Math.hypot(nx, ny, nz);
-
-        const idx = (y * size + x) * 4;
-        nImg.data[idx] = Math.floor(((nx / len) * 0.5 + 0.5) * 255);
-        nImg.data[idx + 1] = Math.floor(((ny / len) * 0.5 + 0.5) * 255);
-        nImg.data[idx + 2] = Math.floor(((nz / len) * 0.5 + 0.5) * 255);
-        nImg.data[idx + 3] = 255;
-
-        const h = sample(x, y);
-        const shade = Math.floor(32 + h * 76);
-        aImg.data[idx] = shade;
-        aImg.data[idx + 1] = Math.floor(shade * 0.92);
-        aImg.data[idx + 2] = Math.floor(shade * 1.12);
-        aImg.data[idx + 3] = 255;
-
-        const rough = Math.floor(125 + (1 - h) * 95);
-        rImg.data[idx] = rough;
-        rImg.data[idx + 1] = rough;
-        rImg.data[idx + 2] = rough;
-        rImg.data[idx + 3] = 255;
-      }
-    }
-
-    nCtx.putImageData(nImg, 0, 0);
-    aCtx.putImageData(aImg, 0, 0);
-    rCtx.putImageData(rImg, 0, 0);
-
-    const map = new THREE.CanvasTexture(albedoCanvas);
-    const normalMap = new THREE.CanvasTexture(normalCanvas);
-    const roughnessMap = new THREE.CanvasTexture(roughCanvas);
-
-    [map, normalMap, roughnessMap].forEach((tex) => {
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(9, 4);
-    });
-    map.colorSpace = THREE.SRGBColorSpace;
-
-    this.rockTextures = [map, normalMap, roughnessMap];
-    return { map, normalMap, roughnessMap };
-  }
-
-  /**
    * Builds a smooth-shaded, normal-mapped dark basalt ridge with organic
    * stratified shelves that catch fiery amber and electric-blue rim light.
    */
   private buildBasaltRidge(): THREE.Group {
     const group = new THREE.Group();
-    const { map, normalMap, roughnessMap } = this.createBasaltMaps();
+    const { map, normalMap, roughnessMap } = ProceduralTextureFactory.createBasaltMaps(9, 4);
+    this.rockTextures = [map, normalMap, roughnessMap];
 
     this.bannerRockMat = new THREE.MeshStandardMaterial({
       map,

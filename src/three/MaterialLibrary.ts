@@ -18,8 +18,14 @@ export class MaterialLibrary {
   constructor() {
     const { roughnessMap, bumpMap, patinaMap } =
       ProceduralTextureFactory.createWeatheredMetalMaps();
-    const rockBump = ProceduralTextureFactory.createRockTexture();
-    this.textures = [roughnessMap, patinaMap, rockBump];
+    const basalt = ProceduralTextureFactory.createBasaltMaps(10, 6);
+    this.textures = [
+      roughnessMap,
+      patinaMap,
+      basalt.map,
+      basalt.normalMap,
+      basalt.roughnessMap,
+    ];
 
     // Dark Gunmetal Structural Contour Metal (High specular edge catch)
     this.gunmetal = new THREE.MeshPhysicalMaterial({
@@ -78,13 +84,15 @@ export class MaterialLibrary {
       bumpScale: 0.01,
     });
 
-    // Sculptural Alien Basalt Rock
+    // Sculptural Alien Basalt Rock (Normal-mapped dark obsidian strata)
     this.alienRock = new THREE.MeshStandardMaterial({
+      map: basalt.map,
+      normalMap: basalt.normalMap,
+      normalScale: new THREE.Vector2(2.4, 2.4),
+      roughnessMap: basalt.roughnessMap,
+      roughness: 0.56,
+      metalness: 0.42,
       vertexColors: true,
-      roughness: 0.76,
-      metalness: 0.22,
-      bumpMap: rockBump,
-      bumpScale: 0.08,
     });
   }
 
