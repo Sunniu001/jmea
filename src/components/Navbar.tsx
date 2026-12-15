@@ -59,6 +59,13 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {}}
+            className="transition-colors hover:text-white cursor-pointer"
+          >
+            Collaboration
+          </button>
         </nav>
 
         {/* Right CTA + Mobile Toggle */}
@@ -103,6 +110,13 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="py-1 text-left transition-colors hover:text-white cursor-pointer"
+            >
+              Collaboration
+            </button>
             <a
               href="#membership"
               onClick={(e) => handleNavClick(e, 'membership')}
