@@ -98,20 +98,24 @@ export function ContactPage({ onNavigateHome }: ContactPageProps) {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#e4d5c7] bg-[#fffcf9] p-6">
-                <p className="font-mono text-[10.5px] font-medium tracking-[0.18em] uppercase text-[#992d17]">
-                  SECRETARIAT &amp; OFFICE
-                </p>
-                <h2 className="mt-2 font-sans text-base font-bold text-[#1c1614]">
-                  Jharkhand Media &amp; Entertainment Association
-                </h2>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5c514b]">
-                  Ranchi Creative Hub, Ranchi, Jharkhand, India
-                </p>
-                <p className="mt-3 border-t border-[#eadfd5] pt-3 text-xs text-[#7a6d65]">
-                  Coordinating studios, creators, and institutions across Ranchi, Jamshedpur,
-                  Dhanbad, and Bokaro.
-                </p>
+              {/* JMEA Identity Banner Card */}
+              <div className="overflow-hidden rounded-xl border border-[#241b35] bg-[#0b0714] text-stone-100 shadow-lg">
+                <img
+                  src="/assets/jmea-contact-banner.jpg"
+                  alt="Jharkhand Media & Entertainment Association Banner"
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <div className="p-6">
+                  <h2 className="font-sans text-base font-bold text-white">
+                    Jharkhand Media &amp; Entertainment Association
+                  </h2>
+                  <p className="mt-1 text-xs text-stone-300">
+                    Ranchi Creative Hub, Ranchi, Jharkhand, India
+                  </p>
+                  <p className="mt-3 border-t border-white/10 pt-3 font-mono text-[11px] tracking-wider uppercase text-amber-300/90">
+                    RANCHI &bull; JAMSHEDPUR &bull; DHANBAD &bull; BOKARO
+                  </p>
+                </div>
               </div>
 
               {/* Bank Details Card (Inspired by reference, with transparent placeholders) */}
