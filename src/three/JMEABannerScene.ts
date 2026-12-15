@@ -121,12 +121,12 @@ export class JMEABannerScene {
   }
 
   private initLighting(): void {
-    const hemiLight = new THREE.HemisphereLight('#1a244d', '#0d0508', 0.35);
+    const hemiLight = new THREE.HemisphereLight('#121a3a', '#060205', 0.16);
     this.scene.add(hemiLight);
 
     // Electric-Blue Directional Key/Rim from Right
-    const blueKeyLight = new THREE.DirectionalLight('#258eff', 5.4);
-    blueKeyLight.position.set(6.5, 4.0, 2.5);
+    const blueKeyLight = new THREE.DirectionalLight('#1e82ff', 5.8);
+    blueKeyLight.position.set(6.5, 3.8, 2.2);
     this.scene.add(blueKeyLight);
 
     // Secondary Cyan Rim Backlight
@@ -135,22 +135,22 @@ export class JMEABannerScene {
     this.scene.add(cyanRimLight);
 
     // Fiery Amber-Orange Light catching left-front rock strata & deer bellies
-    this.warmLeftLight = new THREE.PointLight('#ff6310', 22.0, 12, 1.45);
-    this.warmLeftLight.position.set(-2.2, -0.35, 2.3);
+    this.warmLeftLight = new THREE.PointLight('#ff5e0a', 28.0, 11, 1.4);
+    this.warmLeftLight.position.set(-1.9, -0.45, 2.25);
     this.scene.add(this.warmLeftLight);
 
     // Warm Golden Core Light between the deer
-    this.centerWarmLight = new THREE.PointLight('#ff9224', 12.5, 8.5, 1.5);
-    this.centerWarmLight.position.set(0.15, -0.4, 1.45);
+    this.centerWarmLight = new THREE.PointLight('#ff8a1e', 14.0, 8.5, 1.45);
+    this.centerWarmLight.position.set(0.15, -0.42, 1.45);
     this.scene.add(this.centerWarmLight);
 
     // Right-side low electric-blue light raking across right rock strata
-    const rightBlueRockLight = new THREE.PointLight('#1d7dfa', 18.0, 11, 1.45);
-    rightBlueRockLight.position.set(2.8, -0.35, 2.2);
+    const rightBlueRockLight = new THREE.PointLight('#1478ff', 24.0, 10.5, 1.4);
+    rightBlueRockLight.position.set(2.6, -0.42, 2.2);
     this.scene.add(rightBlueRockLight);
 
     // Deep Violet Back Glow
-    const backPurpleLight = new THREE.PointLight('#5b21b6', 10.0, 18, 1.3);
+    const backPurpleLight = new THREE.PointLight('#4c1d95', 9.0, 16, 1.3);
     backPurpleLight.position.set(-1.2, 2.2, -4.5);
     this.scene.add(backPurpleLight);
   }
@@ -300,10 +300,10 @@ export class JMEABannerScene {
     this.bannerRockMat = new THREE.MeshStandardMaterial({
       map,
       normalMap,
-      normalScale: new THREE.Vector2(1.7, 1.7),
+      normalScale: new THREE.Vector2(2.4, 2.4),
       roughnessMap,
-      roughness: 0.72,
-      metalness: 0.28,
+      roughness: 0.56,
+      metalness: 0.42,
       vertexColors: true,
     });
 
@@ -318,8 +318,10 @@ export class JMEABannerScene {
     const pos = geo.attributes.position;
     const colors = new Float32Array(pos.count * 3);
 
-    const colObsidian = new THREE.Color('#0b0714');
-    const colBasalt = new THREE.Color('#282238');
+    const colObsidian = new THREE.Color('#040208');
+    const colBasalt = new THREE.Color('#1d172a');
+    const colWarmRidge = new THREE.Color('#6a2408');
+    const colBlueRidge = new THREE.Color('#0f3c7a');
     const tempColor = new THREE.Color();
 
     for (let i = 0; i < pos.count; i++) {
@@ -347,7 +349,12 @@ export class JMEABannerScene {
       pos.setY(i, y);
 
       const hNorm = THREE.MathUtils.clamp((y + 1.55) / 0.75, 0, 1);
-      tempColor.copy(colObsidian).lerp(colBasalt, hNorm);
+      tempColor.copy(colObsidian).lerp(colBasalt, hNorm * 0.85);
+      if (x < 0.7) {
+        tempColor.lerp(colWarmRidge, Math.pow(hNorm, 1.3) * 0.75);
+      } else {
+        tempColor.lerp(colBlueRidge, Math.pow(hNorm, 1.3) * 0.78);
+      }
       colors[i * 3] = tempColor.r;
       colors[i * 3 + 1] = tempColor.g;
       colors[i * 3 + 2] = tempColor.b;
@@ -516,8 +523,8 @@ export class JMEABannerScene {
 
       this.centerFoliage.rotation.z = Math.sin(elapsed * 0.7) * 0.015;
 
-      this.warmLeftLight.intensity = 22.0 + Math.sin(elapsed * 3.1) * 1.8;
-      this.centerWarmLight.intensity = 12.5 + Math.cos(elapsed * 2.7) * 1.2;
+      this.warmLeftLight.intensity = 28.0 + Math.sin(elapsed * 3.1) * 2.0;
+      this.centerWarmLight.intensity = 14.0 + Math.cos(elapsed * 2.7) * 1.4;
     }
 
     this.embers.update(elapsed, delta);
