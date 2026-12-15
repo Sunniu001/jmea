@@ -1,4 +1,8 @@
-export function AvgcSpotlightSection() {
+interface AvgcSpotlightSectionProps {
+  onNavigateAvgc?: () => void;
+}
+
+export function AvgcSpotlightSection({ onNavigateAvgc }: AvgcSpotlightSectionProps) {
   return (
     <section
       id="avgc-jh"
@@ -56,7 +60,13 @@ export function AvgcSpotlightSection() {
             {/* Teal CTA */}
             <div className="mt-8">
               <a
-                href="#initiatives"
+                href="#/avgc-jh"
+                onClick={(e) => {
+                  if (onNavigateAvgc) {
+                    e.preventDefault();
+                    onNavigateAvgc();
+                  }
+                }}
                 className="inline-flex items-center gap-2 rounded-md bg-[#0f766e] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#149e96]"
               >
                 <span>&rarr; Read AVGC-JH Mandate</span>

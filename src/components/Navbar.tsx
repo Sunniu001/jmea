@@ -13,9 +13,14 @@ const NAV_ITEMS = [
 interface NavbarProps {
   onNavigateHome?: (sectionId?: string) => void;
   onNavigateContact?: () => void;
+  onNavigateAvgc?: () => void;
 }
 
-export function Navbar({ onNavigateHome, onNavigateContact }: NavbarProps) {
+export function Navbar({
+  onNavigateHome,
+  onNavigateContact,
+  onNavigateAvgc,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (
@@ -26,6 +31,11 @@ export function Navbar({ onNavigateHome, onNavigateContact }: NavbarProps) {
     if (sectionId === 'contact' && onNavigateContact) {
       e.preventDefault();
       onNavigateContact();
+      return;
+    }
+    if (sectionId === 'avgc-jh' && onNavigateAvgc) {
+      e.preventDefault();
+      onNavigateAvgc();
       return;
     }
     if (onNavigateHome) {

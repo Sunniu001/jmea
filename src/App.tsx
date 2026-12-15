@@ -9,16 +9,21 @@ import { MembershipSection, PartnersAndFooter } from './components/MembershipAnd
 import { TeamSection } from './components/TeamSection';
 import { MembershipDetailPage } from './components/MembershipDetailPage';
 import { ContactPage } from './components/ContactPage';
+import { AvgcJhPage } from './components/AvgcJhPage';
 import { getMembershipBySlug, MembershipSlug } from './data/memberships';
 
 type AppRoute =
   | { view: 'home' }
   | { view: 'membership'; slug: MembershipSlug }
-  | { view: 'contact' };
+  | { view: 'contact' }
+  | { view: 'avgc-jh' };
 
 function parseRouteFromHash(hash: string): AppRoute {
   if (/^#\/contact\/?$/i.test(hash)) {
     return { view: 'contact' };
+  }
+  if (/^#\/avgc-jh\/?$/i.test(hash)) {
+    return { view: 'avgc-jh' };
   }
   const match = hash.match(/^#\/membership\/([a-z-]+)$/i);
   if (match) {
@@ -56,6 +61,12 @@ export function App() {
   const handleNavigateContact = useCallback(() => {
     window.location.hash = '#/contact';
     setRoute({ view: 'contact' });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const handleNavigateAvgc = useCallback(() => {
+    window.location.hash = '#/avgc-jh';
+    setRoute({ view: 'avgc-jh' });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
@@ -97,14 +108,28 @@ export function App() {
       <Navbar
         onNavigateHome={isSubpage ? handleNavigateHome : undefined}
         onNavigateContact={handleNavigateContact}
+        onNavigateAvgc={handleNavigateAvgc}
       />
 
-      {route.view === 'contact' ? (
+      {route.view === 'avgc-jh' ? (
+        <>
+          <AvgcJhPage
+            onNavigateHome={handleNavigateHome}
+            onNavigateContact={handleNavigateContact}
+          />
+          <PartnersAndFooter
+            onNavigateHome={handleNavigateHome}
+            onNavigateContact={handleNavigateContact}
+            onNavigateAvgc={handleNavigateAvgc}
+          />
+        </>
+      ) : route.view === 'contact' ? (
         <>
           <ContactPage onNavigateHome={handleNavigateHome} />
           <PartnersAndFooter
             onNavigateHome={handleNavigateHome}
             onNavigateContact={handleNavigateContact}
+            onNavigateAvgc={handleNavigateAvgc}
           />
         </>
       ) : activeCategory ? (
@@ -117,6 +142,7 @@ export function App() {
           <PartnersAndFooter
             onNavigateHome={handleNavigateHome}
             onNavigateContact={handleNavigateContact}
+            onNavigateAvgc={handleNavigateAvgc}
           />
         </>
       ) : (
@@ -124,11 +150,14 @@ export function App() {
           <SohraiHero />
           <IndustryEcosystemSection />
           <AboutSection />
-          <AvgcSpotlightSection />
+          <AvgcSpotlightSection onNavigateAvgc={handleNavigateAvgc} />
           <InitiativesAndEvents onNavigateContact={handleNavigateContact} />
           <MembershipSection onSelectMembership={handleSelectMembership} />
           <TeamSection />
-          <PartnersAndFooter onNavigateContact={handleNavigateContact} />
+          <PartnersAndFooter
+            onNavigateContact={handleNavigateContact}
+            onNavigateAvgc={handleNavigateAvgc}
+          />
         </>
       )}
     </div>

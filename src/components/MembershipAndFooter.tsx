@@ -102,11 +102,13 @@ export function MembershipSection({ onSelectMembership }: MembershipSectionProps
 interface PartnersAndFooterProps {
   onNavigateHome?: (sectionId?: string) => void;
   onNavigateContact?: () => void;
+  onNavigateAvgc?: () => void;
 }
 
 export function PartnersAndFooter({
   onNavigateHome,
   onNavigateContact,
+  onNavigateAvgc,
 }: PartnersAndFooterProps) {
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -115,6 +117,11 @@ export function PartnersAndFooter({
     if (sectionId === 'contact' && onNavigateContact) {
       e.preventDefault();
       onNavigateContact();
+      return;
+    }
+    if (sectionId === 'avgc-jh' && onNavigateAvgc) {
+      e.preventDefault();
+      onNavigateAvgc();
       return;
     }
     if (onNavigateHome) {
