@@ -1,12 +1,21 @@
 import { MEMBERSHIP_CATEGORIES, MembershipSlug } from '../data/memberships';
 
 const ECOSYSTEM_PARTNERS = [
-  'JHARKHAND FILM & AVGC CELL',
-  'RANCHI DESIGN COLLECTIVE',
-  'CHOTANAGPUR INDIE GUILD',
-  'HAZARIBAGH HERITAGE TRUST',
-  'EAST INDIA VFX NETWORK',
-  'BIT & NIT CREATIVE LABS',
+  {
+    name: 'Zuraverse',
+    logo: '/assets/partner-zuraverse.jpg',
+    surfaceClass: 'bg-black border-white/15',
+  },
+  {
+    name: 'Vayuora Media Agency',
+    logo: '/assets/partner-vayuora.png',
+    surfaceClass: 'bg-white border-white/20',
+  },
+  {
+    name: 'GR8 Designs',
+    logo: '/assets/partner-gr8designs.png',
+    surfaceClass: 'bg-white border-white/20',
+  },
 ];
 
 interface MembershipSectionProps {
@@ -112,13 +121,18 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
           <p className="text-center font-mono text-[10px] tracking-[0.22em] uppercase text-stone-500">
             PARTNERS &amp; CREATIVE ECOSYSTEM
           </p>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-5 sm:gap-7">
             {ECOSYSTEM_PARTNERS.map((partner) => (
               <div
-                key={partner}
-                className="flex items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-4 text-center font-mono text-[10px] tracking-[0.14em] text-stone-400"
+                key={partner.name}
+                className={`flex h-24 w-48 items-center justify-center overflow-hidden rounded-xl border p-3 shadow-sm transition-transform duration-300 hover:-translate-y-0.5 sm:h-28 sm:w-56 ${partner.surfaceClass}`}
               >
-                {partner}
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  loading="lazy"
+                  className="max-h-full max-w-full object-contain"
+                />
               </div>
             ))}
           </div>
