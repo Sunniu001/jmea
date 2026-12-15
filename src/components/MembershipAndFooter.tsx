@@ -144,8 +144,16 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
       <SohraiBannerCta onNavigateHome={onNavigateHome} />
 
       {/* Footer */}
-      <footer id="contact" className="border-t border-white/10 bg-[#07040e] text-stone-400">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10">
+      <footer
+        id="contact"
+        className="relative overflow-hidden border-t border-white/10 bg-[#07040e] text-stone-400"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      >
+        <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
               <a
@@ -258,13 +266,31 @@ export function PartnersAndFooter({ onNavigateHome }: PartnersAndFooterProps) {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-stone-500 sm:flex-row sm:items-center">
+          {/* Monumental JHARKHAND Watermark */}
+          <div
+            className="mt-12 select-none overflow-hidden text-center"
+            aria-hidden="true"
+          >
+            <p className="font-sans text-[13vw] font-extrabold leading-[0.88] tracking-[0.06em] uppercase bg-gradient-to-b from-white/[0.085] to-white/[0.01] bg-clip-text text-transparent sm:text-[12vw] lg:text-[9.5rem] xl:text-[10.5rem]">
+              JHARKHAND
+            </p>
+          </div>
+
+          <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-stone-500 sm:flex-row sm:items-center">
             <span>
               &copy; {new Date().getFullYear()} Jharkhand Media &amp; Entertainment Association
               (JMEA). All rights reserved.
             </span>
-            <span className="font-mono tracking-wider uppercase">
-              Rooted in Jharkhand &bull; Built for the World
+            <span>
+              Designed &amp; Developed by{' '}
+              <a
+                href="https://zuratech.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-amber-400 transition-colors hover:text-amber-300 hover:underline"
+              >
+                Zura Technologies
+              </a>
             </span>
           </div>
         </div>
